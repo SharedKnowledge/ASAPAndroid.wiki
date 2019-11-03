@@ -14,7 +14,7 @@ App using ASAP shall be called _ASAPApps_ in that document. An ASAPApp should kn
 ASAPApps can also make use of the internal local data storage. As each store-and-forward protocol, ASAP keeps messages in a local storage at least until delivery. Received messages are also stored locally. Listening ASAPApps are informed about message arrival. ASAPApps will keep those messages in their own storage.
 Nevertheless, developers can choose to make both storages (messages to be delivered, received messages) persistent and use them for their own app. 
 
-## Using the library
+## Creating / Installing the library
 This project is meant to be used as library. Check out the code an compile it into a lib. Make sure that the build.gradle file in your app folder (!) contains a line like that:
 
 `apply plugin: 'com.android.library'`
@@ -23,4 +23,12 @@ You can also download a released version, see [ASAPAndroid-Release](https://gith
 
 Import the library in your Android application as new module. See Android-Studio reference how to add modules to your application.
 
+## Developing
+The library mainly works within a service. ASAPApps send messages to the service to e.g. start Bluetooth. An ASAPApp is informed about received message by means of a broadcast. The library is required to take control of the life cycle of activities to e.g. bind and rebind to a the ASAP service.
+
+For that reason: Each activity that makes use of ASAP library functions *must derive* from class [ASAPActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPActivity.java) simply by a line like this:
+
+`public class YourActivity extends SharkNetActivity`.
+
+A very simple example is the [RadarActivity](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/radar/android/RadarActivity.java)
 
