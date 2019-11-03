@@ -9,6 +9,13 @@ Features:
 * use ASAP as service
 
 ## Architectural concepts
+App using ASAP shall be called _ASAPApps_ in that document. An ASAPApp should know as little as possible from the underlying ASAP library. Most ASAPApps only want to sent messages to other peers and receive messages. 
+
+ASAPApps can also make use of the internal local data storage. As each store-and-forward protocol, ASAP keeps messages in a local storage at least until delivery. Received messages are also stored locally. Listening ASAPApps are informed about message arrival. ASAPApps will keep those messages in their own storage.
+Nevertheless, developers can choose to make both storages (messages to be delivered, received messages) persistent and use them for their own app. 
+
+## Using the library
+
 
 
 
