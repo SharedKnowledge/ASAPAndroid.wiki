@@ -41,7 +41,7 @@ For that reason: Each activity that makes use of ASAP library functions **must d
 [SettingsActivity](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/sharknet/android/settings/SettingsActivity.java) is an example
 
 ASAPActivity has a single constructor that requires a reference to you ASAPApplication, see above.
-Using the singleton pattern, a code can look like this (take from RadarActivity)
+Using the singleton pattern, a code can look like this:
 
 <pre><code>public SettingsActivity() {
     super(SharkNetApp.getSharkNetApp());
