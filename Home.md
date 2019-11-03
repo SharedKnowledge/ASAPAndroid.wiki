@@ -36,10 +36,11 @@ A very simple example is the [RadarActivity](https://github.com/SharedKnowledge/
 ### call life cycle methods
 Whenever you implement a life cycle method like `onStart()` make sure that the super method is always called:
 
-`
-@Override
+<pre><code>@Override
     protected void onStart() {
         super.onStart(); // call super method
         // do something for your own app
     }
-`
+</pre></code>
+
+See e.g. [SettingsActivity](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/sharknet/android/settings/SettingsActivity.java)
