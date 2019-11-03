@@ -15,8 +15,6 @@ ASAPApps can also make use of the internal local data storage. As each store-and
 Nevertheless, developers can choose to make both storages (messages to be delivered, received messages) persistent and use them for their own app. 
 
 ## Using the library
+This project is meant to be used as library. Check out the code an compile it into a lib. Make sure that the build.gradle file in your app folder (!) contains a line like that:
 
-
-
-
-
+`apply plugin: 'com.android.library'`
