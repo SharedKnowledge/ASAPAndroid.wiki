@@ -38,17 +38,15 @@ For that reason: Each activity that makes use of ASAP library functions **must d
 
 `public class YourActivity extends ASAPActivity`.
 
-A very simple example is the [RadarActivity](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/radar/android/RadarActivity.java)
+[SettingsActivity](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/sharknet/android/settings/SettingsActivity.java) is an example
 
 ASAPActivity has a single constructor that requires a reference to you ASAPApplication, see above.
 Using the singleton pattern, a code can look like this (take from RadarActivity)
 
-<pre><code>public RadarActivity() {
-     super(SharkNetApp.getSharkNetApp());
+<pre><code>public SettingsActivity() {
+    super(SharkNetApp.getSharkNetApp());
 }
 </pre></code>
-
-
 
 ### call life cycle methods
 Whenever you implement a life cycle method like `onStart()` make sure that the super method is always called:
