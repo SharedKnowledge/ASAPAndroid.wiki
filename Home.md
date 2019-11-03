@@ -26,9 +26,20 @@ Import the library in your Android application as new module. See Android-Studio
 ## Developing
 The library mainly works within a service. ASAPApps send messages to the service to e.g. start Bluetooth. An ASAPApp is informed about received message by means of a broadcast. The library is required to take control of the life cycle of activities to e.g. bind and rebind to a the ASAP service.
 
-For that reason: Each activity that makes use of ASAP library functions *must derive* from class [ASAPActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPActivity.java) simply by a line like this:
+### ASAPActivity - root class
+For that reason: Each activity that makes use of ASAP library functions **must derive** from [ASAPActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPActivity.java) simply by a line like this:
 
 `public class YourActivity extends SharkNetActivity`.
 
 A very simple example is the [RadarActivity](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/radar/android/RadarActivity.java)
 
+### call life cycle methods
+Whenever you implement a life cycle method like `onStart()` make sure that the super method is always called:
+
+`
+@Override
+    protected void onStart() {
+        super.onStart(); // call super method
+        // do something for your own app
+    }
+`
