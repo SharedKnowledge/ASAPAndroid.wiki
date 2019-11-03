@@ -18,3 +18,7 @@ Nevertheless, developers can choose to make both storages (messages to be delive
 This project is meant to be used as library. Check out the code an compile it into a lib. Make sure that the build.gradle file in your app folder (!) contains a line like that:
 
 `apply plugin: 'com.android.library'`
+
+Import the library in your Android application as new module. See Android-Studio reference how to add modules to your application.
+
+
