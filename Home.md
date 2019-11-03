@@ -19,6 +19,8 @@ This project is meant to be used as library. Check out the code an compile it in
 
 `apply plugin: 'com.android.library'`
 
+You can also download a released version, see [ASAPAndroid-Release](https://github.com/SharedKnowledge/ASAPAndroid/releases)
+
 Import the library in your Android application as new module. See Android-Studio reference how to add modules to your application.
 
 
