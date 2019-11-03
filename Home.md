@@ -36,7 +36,7 @@ Have a look at
 ### ASAPActivity - root class
 For that reason: Each activity that makes use of ASAP library functions **must derive** from [ASAPActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPActivity.java) simply by a line like this:
 
-`public class YourActivity extends SharkNetActivity`.
+`public class YourActivity extends ASAPActivity`.
 
 A very simple example is the [RadarActivity](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/radar/android/RadarActivity.java)
 
