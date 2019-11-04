@@ -69,9 +69,13 @@ Example:
 <pre><code>ASAPActivity yourASAPActivity = ...;
 Collection<CharSequence> recipients = ...;
 byte[] yourMessage = ...;
-yourASAPActivity.sendASAPMessage("yourAppName", "yourSchema://RestOfYOURUri", recipients, message);
+yourASAPActivity.sendASAPMessage(
+    "yourAppName", 
+    "yourSchema://RestOfYOURUri", 
+     recipients, 
+     message);
 </pre></code>
-Parameters must not be null or have null-length.
+Parameters must not be null or have length of zero.
 
 You must specify a name for your application. You can define a URI to identify context (semantics) of your message. Currently, only one recipient can be set. That is considered an architectural bug and will be fixed asap. In most cases, there is no need to set an era explicitely. 
 
