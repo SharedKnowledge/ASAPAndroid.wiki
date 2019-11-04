@@ -63,22 +63,15 @@ See e.g. [SettingsActivity](https://github.com/SharedKnowledge/SharkNet2Android/
 ### send an asap message
 Sending a message is pretty simple with a derived class of ASAPActivity.
 
-ASAPApp send their message to the ASAPService with the library. ASAPService will deliver that message as soon as an appropriate device showed and created a connection.
+ASAPApp send their message to the ASAPService with the library. ASAPService will deliver that message as soon as an appropriate device showed and created a connection. That process is hidden from developers. Just call sendASAPMessage on your ASAPActivity.
 
-Create a message which can be sent to the service by using code like this:
-
-<pre><code>ASAPActivity yourActivity = ...;
-byte[] yourMessageContent = ...;
-Message msg = Message.obtain(null, ASAPServiceMethods.SEND_MESSAGE, 0, 0);
-Bundle bundle = new Bundle();
-bundle.putString(ASAP.FORMAT, "YourASAPAppName"); // mandatory
-bundle.putString(ASAP.URI, "YourURI"); // optional
-bundle.putString(ASAP.RECIPIENT, "OneRecipient"); // yes only one recipient - not set: anybody
-bundle.putByteArray(ASAP.MESSAGE_CONTENT, yourMessageContent); // important
-bundle.putInt(ASAP.ERA, 0); // optional
-youActivity.sendMessage(msg);
+Example:
+<pre><code>ASAPActivity yourASAPActivity = ...;
+Collection<CharSequence> recipients = ...;
+byte[] yourMessage = ...;
+yourASAPActivity.sendASAPMessage("yourAppName", "yourSchema://RestOfYOURUri", recipients, message);
 </pre></code>
-Optional setting are not required. Just don't use this code line.
+Parameters must not be null or have null-length.
 
 You must specify a name for your application. You can define a URI to identify context (semantics) of your message. Currently, only one recipient can be set. That is considered an architectural bug and will be fixed asap. In most cases, there is no need to set an era explicitely. 
 
