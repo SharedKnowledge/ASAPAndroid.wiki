@@ -82,12 +82,15 @@ You must specify a name for your application. You can define a URI to identify c
 ### receiving an asap message
 Actually, ASAPService received a message in an ASAP session most probably in an ad-hoc network. The service stores this message and notifies listeners about a new arrival.
 
-[ASAPApplication](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPApplication.java) encapsulates that process. It is assumed, you have implemented a class that derives from ASAPApplication. You can now add an [ASAPChunkReceivedListener](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/ASAPChunkReceivedListener.java) listeners to your class.
+[ASAPApplication](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPApplication.java) encapsulates that process. It is assumed, you have implemented a class that derives from ASAPApplication. You can now add an [ASAPMessageReceivedListener](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPMessageReceivedListener.java) listeners with it.
 
 <pre><code>ASAPApplication yourASAPApp = ...;
-ASAPChunkReceivedListener listener = ...;
-yourASAPApp.addChunkReceivedListener("yourURI", listener);
+ASAPMessageReceivedListener listener = ...;
+yourASAPApp.addASAPMessageReceivedListener("yourURI", listener);
 </pre></code>
 
-[TODO - will be continued].
+The listener has to implement a single method
+`void asapMessagesReceived(ASAPMessages messages);`
+
+The parameter provides access to a number of (in that case newly arrived) messages, see [ASAPMessages](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/apps/ASAPMessages.java) 
 
