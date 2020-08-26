@@ -47,13 +47,6 @@ Import the library in your Android application as new module. See Android-Studio
 ## Developing
 The library mainly works within a service. ASAPApps send messages to the service to e.g. start Bluetooth. An ASAPApp is informed about received message by means of a broadcast. The library is required to take control of the life cycle of activities to e.g. bind and rebind to a the ASAP service.
 
-### ASAPApplication
-It is strongly suggested to implement a class that represents you application. Usage of singleton pattern is strongly suggested. Implement such a class and derive from 
-[ASAPApplication](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPApplication.java)
-
-Have a look at 
-[SharkNetApp](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/sharknet/android/SharkNetApp.java) is an example.
-
 ### ASAPActivity - root class
 For that reason: Each activity that makes use of ASAP library functions **must derive** from [ASAPActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPActivity.java) simply by a line like this:
 
