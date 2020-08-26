@@ -13,7 +13,7 @@ We use the term _peer_ with ASAP due to the lack of a better name. ASAP is not b
 
 Your messages could be chat messages, a smart contract, a certificate. Whatever comes to your mind and can be implemented by exchanging message between peers is an ASAP app.
 
-Before you begin, have a look at the [ASAP wiki](https://github.com/SharedKnowledge/ASAPJava/wiki) to learn the core concepts of ASAP.
+Before you begin, have a look at the [ASAP wiki](https://github.com/SharedKnowledge/ASAPJava/wiki) to learn the view core concepts.
 This repository is *not* the ASAP implementation. This project provides an Android library for a (hopefully) convinient way to build decentralized systems with Android.
 
 Version 1 supports Bluetooth as layer 2 protocol. We work on others (Wifi, LoRa but also wide range networks, especially SMTP, TOR etc.).
