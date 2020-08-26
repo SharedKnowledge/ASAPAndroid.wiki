@@ -44,71 +44,13 @@ You can also download a released version, see [ASAPAndroid-Release](https://gith
 
 Import the library in your Android application as new module. See Android-Studio reference how to add modules to your application.
 
-## Developing
-The library mainly works within a service. ASAPApps send messages to the service to e.g. start Bluetooth. An ASAPApp is informed about received message by means of a broadcast. The library is required to take control of the life cycle of activities to e.g. bind and rebind to a the ASAP service.
+# Implement you app
+## Design communication
+Your first job is to define your application. You app consists of a number of peers which can store data. You are free to describe the data structure. You are not free to define when a data exchange is made. See peers as autonomeous entities who can move and establish connection on their own. Often, peers and (human) users could and should be seen as a unit, literally when it comes to smartphone apps. User can move and switch on and off their phones as they please. At least, they should have that freedom.
 
-### ASAPActivity - root class
-For that reason: Each activity that makes use of ASAP library functions **must derive** from [ASAPActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPActivity.java) simply by a line like this:
+If your application requirements do not fit to this model - you are not going to implement a decentralized application. That's no problem, though.
 
-`public class YourActivity extends ASAPActivity`.
+Define datastructures and behaviour. Ask yourself: What data structures are transmitted and what algorithms are to be performed when data arrive. Write it down.
 
-[SettingsActivity](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/sharknet/android/settings/SettingsActivity.java) is an example
+You can start implementing with this design.
 
-ASAPActivity has a single constructor that requires a reference to you ASAPApplication, see above.
-Using the singleton pattern, a code can look like this:
-
-<pre><code>public SettingsActivity() {
-    super(SharkNetApp.getSharkNetApp());
-}
-</pre></code>
-
-### call life cycle methods
-Whenever you implement a life cycle method like `onStart()` make sure that the super method is always called:
-
-<pre><code>@Override
-    protected void onStart() {
-        super.onStart(); // call super method
-        // do something for your own app
-    }
-</pre></code>
-
-See e.g. [SettingsActivity](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/sharknet/android/settings/SettingsActivity.java)
-
-### send an asap message
-Sending a message is pretty simple with a derived class of ASAPActivity.
-
-ASAPApp send their message to the ASAPService with the library. ASAPService will deliver that message as soon as an appropriate device showed and created a connection. That process is hidden from developers. Just call sendASAPMessage on your ASAPActivity.
-
-Example:
-<pre><code>ASAPActivity yourASAPActivity = ...;
-Collection<CharSequence> recipients = ...;
-byte[] yourMessage = ...;
-yourASAPActivity.sendASAPMessage(
-    "yourAppName", 
-    "yourSchema://RestOfYOURUri", 
-     recipients, 
-     message);
-</pre></code>
-Parameters must not be null or have length of zero.
-
-You must specify a name for your application. You can define a URI to identify context (semantics) of your message. Currently, only one recipient can be set. That is considered an architectural bug and will be fixed asap. In most cases, there is no need to set an era explicitely. 
-
-### receiving an asap message
-Actually, ASAPService received a message in an ASAP session most probably in an ad-hoc network. The service stores this message and notifies listeners about a new arrival.
-
-[ASAPApplication](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPApplication.java) encapsulates that process. It is assumed, you have implemented a class that derives from ASAPApplication. You can now add an [ASAPMessageReceivedListener](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPMessageReceivedListener.java) listeners with it.
-
-<pre><code>ASAPApplication yourASAPApp = ...;
-ASAPMessageReceivedListener listener = ...;
-yourASAPApp.addASAPMessageReceivedListener("yourURI", listener);
-</pre></code>
-
-The listener has to implement a single method
-`void asapMessagesReceived(ASAPMessages messages);`
-
-The parameter provides access to a number of (in that case newly arrived) messages, see [ASAPMessages](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/apps/ASAPMessages.java) 
-
-# Example
-This repository contains an example which was implemented for testing purpose only, see [example package](https://github.com/SharedKnowledge/ASAPAndroid/tree/master/app/src/main/java/net/sharksystem/asap/android/example) and namely [ASAPExampleActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleActivity.java)
-
-[SN2](https://github.com/SharedKnowledge/SharkNet2Android) is going to become a decentralized messager based on asap.
