@@ -1,6 +1,19 @@
 # Intro
-The Asynchronous Semantic Ad-hoc Protocol (ASAP) is a variant of a store-and-forward protocol specifically tailored for spontaneous mobile ad-hoc networks. ASAP can also be used as basis for a high-secure-communication system when users feel the demand to get full control not only of their data but also their communication infrastructure. Have a look at the [ASAP wiki](https://github.com/SharedKnowledge/ASAPJava/wiki) to learn the core concepts of ASAP.
+The Asynchronous Semantic Ad-hoc Protocol (ASAP) is address and content-based routing protocol for large scaled ad-hoc networks. OK, now in English:
 
+Some apps want to deliver messages from phone to phone with an ad-hoc networks, like Bluetooth. Some even want a hop-to-hop feature, like A sends something to B, B to C and so forth. 
+
+Classic ad-hoc network routing protocols (like DSDV, DSR) do not fit exactly. They look for an existing route from A to C at a specific moment. But what if B moves and has got a connection with A and later with C. There would never be a route A to C but B could be a messenger but B could transmit the message anyway. But not with DSDV. 
+
+The good old SMTP follows that store-and-forward concept to deliver e-mails from host to host. ASAP follows that idea as well. But it does not require Internet. It can use even less reliable protocols. It only requires point-to-point protocols, regardless of it reliability.
+
+Each ASAP message can (no _must_) have a sender, recipient and a uri. The later allows a semantic tagging of the message. That allows implementing content-based routing. Each peer can decide whether to forward a message or not. You could implement a pure decentralized variant of something like Twitter.
+
+We use the term _peer_ with ASAP due to the lack of a better name. ASAP is not basis of an Peer-to-Peer system, though. A P2P system is meant to optimize throughput of a network by an adaptive data allocation strategy. That's far to complex for ASAP. An ASAP peer has got data. It can transmit and received data and that's it. Your app can make more of it.
+
+Your messages could be chat messages, a smart contract, a certificate. Whatever comes to your mind and can be implemented by exchanging message between peers is an ASAP app.
+
+Before you begin, have a look at the [ASAP wiki](https://github.com/SharedKnowledge/ASAPJava/wiki) to learn the core concepts of ASAP.
 This repository is *not* the ASAP implementation. This project provides an Android library for a (hopefully) convinient way to build decentralized systems with Android.
 
 Version 1 supports Bluetooth as layer 2 protocol. We work on others (Wifi, LoRa but also wide range networks, especially SMTP, TOR etc.).
