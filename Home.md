@@ -1,18 +1,24 @@
 # Intro
-The Asynchronous Semantic Ad-hoc Protocol (ASAP) is a variant of a store-and-forward protocol specifically tailored for spontaneous mobile ad-hoc networks. ASAP can also be used as basis for a high-secure-communication system when users feel the demand to get full control not only of their data but also their communication infrastructure.
+The Asynchronous Semantic Ad-hoc Protocol (ASAP) is a variant of a store-and-forward protocol specifically tailored for spontaneous mobile ad-hoc networks. ASAP can also be used as basis for a high-secure-communication system when users feel the demand to get full control not only of their data but also their communication infrastructure. Have a look at the [ASAP wiki](https://github.com/SharedKnowledge/ASAPJava/wiki) to learn the core concepts of ASAP.
 
-This repository is *not* the ASAP implementation, see [ASAP Repository](https://github.com/SharedKnowledge/ASAPJava/wiki) instead. This project is an adapter to use ASAP in an Android environment.
+This repository is *not* the ASAP implementation. This project provides an Android library for a (hopefully) convinient way to build decentralized systems with Android.
 
-Features:
-* Bluetooth support
-* Wifi-direct support
-* use ASAP as service
+Version 1 supports Bluetooth as layer 2 protocol. We work on others (Wifi, LoRa but also wide range networks, especially SMTP, TOR etc.).
 
 ## Architectural concepts
-App using ASAP shall be called _ASAPApps_ in that document. An ASAPApp should know as little as possible from the underlying ASAP library. Most ASAPApps only want to sent messages to other peers and receive messages. 
+An [ASAPPeer](https://github.com/SharedKnowledge/ASAPJava/wiki#asap-peer) central element. It stores, delivers and received messages from other peers. This library runs an ASAPPeer as a service. A service runs in the background, establishes connection to peers if possible and allowed. It launches [ASAP sessions](https://github.com/SharedKnowledge/ASAPJava/wiki/ASAP-Session) automatically. 
 
-ASAPApps can also make use of the internal local data storage. As each store-and-forward protocol, ASAP keeps messages in a local storage at least until delivery. Received messages are also stored locally. Listening ASAPApps are informed about message arrival. ASAPApps will keep those messages in their own storage.
-Nevertheless, developers can choose to make both storages (messages to be delivered, received messages) persistent and use them for their own app. 
+You application has not to deal with any details of layer 2 protocols, like connection establishment, sending data etc. pp. Your application just sends and receives messages. Your application can control the behaviour of the ASAPService, though.
+
+Android applications can send messages to services. Service use broadcast to publish activities. We use the same concept in the library but we hide those details from you application.
+
+The [ASAPApplication](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPApplication.java) is the application side proxy of the ASAPPeer running in the service. You should implement a _singleton_ class that is a aubclass of ASAPApplication. Example code follows later
+
+ASAP messages are exchanged whenever peers [encounter](https://github.com/SharedKnowledge/ASAPJava/wiki/ASAP-Session) each other. The ASAPService exchanges messages during such an encounter. You application stores messages with ASAPPeer. ASAPPeer informs you applications about received data.
+
+Android activities play an important role in those scenarios. The manage to get information from users (e.g. a message in a chat) and show information on screen. Activities actually send and receive messages. [ASAPActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPActivity.java) provides a number of useful methods. Activities who deal with message exchange should (actually: must) be a subclass of ASAPActivity. ASAPActivity will bind to and unbind from the ASAPService during ```onCreate()``` and ```onStop``` They register themselves as broadcast listener and so an.
+
+You activities do not have to deal with the internal messaging between the service and you application. It is actually pretty simple to implement a Bluetooth based messenger with this library. The [example code](https://github.com/SharedKnowledge/ASAPAndroid/tree/master/app/src/main/java/net/sharksystem/asap/android/example) code consists of four classes which are not very complicated. The complex stuff is hidden in the library. So it shall be.
 
 ## Creating / Installing the library
 This project is meant to be used as library. Check out the code an compile it into a lib. Make sure that the build.gradle file in your app folder (!) contains a line like that:
