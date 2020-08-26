@@ -1,9 +1,11 @@
 # Intro
 The Asynchronous Semantic Ad-hoc Protocol (ASAP) is address and content-based routing protocol for large scaled ad-hoc networks. OK, now in English:
 
-Some apps want to deliver messages from phone to phone with an ad-hoc networks, like Bluetooth. Some even want a hop-to-hop feature, like A sends something to B, B to C and so forth. 
+Some apps want to deliver messages from phone to phone with an ad-hoc network, like Bluetooth. Some even want a hop-to-hop feature, like A sends something to B, B to C and so forth. 
 
-Classic ad-hoc network routing protocols (like DSDV, DSR) do not fit exactly. They look for an existing route from A to C at a specific moment. But what if B moves and has a connection with A first which get lost later and finally connects with C. There would never be a route from A to C over B at one moment in time. B could transmit the message anyway. But not an ad-hoc network routing protocol.
+Classic ad-hoc network routing protocols (like DSDV, DSR) do not fit exactly. They look for an existing route from A to C at a specific moment. But what if B moves, has first a connection with A which get lost and finally connects with C. There would never be a route from A to C over B at _one_ moment in time. We talk about _delayed_ ad-hoc networks. B could transmit the message anyway. But not with an ad-hoc network routing protocol.
+
+BTW, human society always was such an ad-hoc network. We met, talk, met others, talk again... Call it gossip. We call it _routing in large scale delayed ad-hoc networks_.
 
 The good old SMTP follows the store-and-forward concept to deliver e-mails from host to host. ASAP follows that idea. But it does not require Internet. It only requires point-to-point protocols, regardless of it reliability. It can be UDP, TCP but also Bluetooth, Wifi Direct, LoRa.
 
