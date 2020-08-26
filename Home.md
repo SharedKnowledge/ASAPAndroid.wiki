@@ -3,11 +3,11 @@ The Asynchronous Semantic Ad-hoc Protocol (ASAP) is address and content-based ro
 
 Some apps want to deliver messages from phone to phone with an ad-hoc networks, like Bluetooth. Some even want a hop-to-hop feature, like A sends something to B, B to C and so forth. 
 
-Classic ad-hoc network routing protocols (like DSDV, DSR) do not fit exactly. They look for an existing route from A to C at a specific moment. But what if B moves and has got a connection with A and later with C. There would never be a route A to C but B could be a messenger but B could transmit the message anyway. But not with DSDV. 
+Classic ad-hoc network routing protocols (like DSDV, DSR) do not fit exactly. They look for an existing route from A to C at a specific moment. But what if B moves and has a connection with A first which get lost later and finally connects with C. There would never be a route from A to C over B at one moment in time. B could transmit the message anyway. But not an ad-hoc network routing protocol.
 
-The good old SMTP follows that store-and-forward concept to deliver e-mails from host to host. ASAP follows that idea as well. But it does not require Internet. It can use even less reliable protocols. It only requires point-to-point protocols, regardless of it reliability.
+The good old SMTP follows the store-and-forward concept to deliver e-mails from host to host. ASAP follows that idea. But it does not require Internet. It only requires point-to-point protocols, regardless of it reliability. It can be UDP, TCP but also Bluetooth, Wifi Direct, LoRa.
 
-Each ASAP message can (no _must_) have a sender, recipient and a uri. The later allows a semantic tagging of the message. That allows implementing content-based routing. Each peer can decide whether to forward a message or not. You could implement a pure decentralized variant of something like Twitter.
+Each ASAP message can (no _must_) have a sender, recipient and a uri. The later allows a semantic tagging of the message. That even allows implementing content-based routing. Each peer can decide whether to forward a message or not. You could implement a pure decentralized variant of something like Twitter.
 
 We use the term _peer_ with ASAP due to the lack of a better name. ASAP is not basis of an Peer-to-Peer system, though. A P2P system is meant to optimize throughput of a network by an adaptive data allocation strategy. That's far to complex for ASAP. An ASAP peer has got data. It can transmit and received data and that's it. Your app can make more of it.
 
