@@ -75,8 +75,10 @@ You have to register a listener if you want to get informed about newly arrived 
 ASAPExampleApplication asapApp = ... // somewhere initialized
 ASAPChunkReceivedListener yourMessengerListener = .. // see ASAPJAva and link above
 
-asapApp.addASAPMessageReceivedListener("application/x-mySuperAppMessenger", yourMessengerListener);
+asapApp.addASAPMessageReceivedListener("application/x-mySuperAppMessenger", 
+                                       yourMessengerListener);
 ...
 // to remove
-asapApp.removeASAPMessageReceivedListener("application/x-mySuperAppMessenger", yourMessengerListener);
+asapApp.removeASAPMessageReceivedListener("application/x-mySuperAppMessenger", 
+                                          yourMessengerListener);
 ```
