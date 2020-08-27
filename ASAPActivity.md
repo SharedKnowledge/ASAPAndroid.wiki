@@ -141,6 +141,25 @@ public class YourUriListener implements ASAPUriContentChangedListener {
 This listener notifies about incoming message with a uri. Your application is informed that one or more messages tagged with this uri arrived. Messages itself are not propagated. This variant is useful if your application directly access the ASAPStorage which is another topic.
 
 # Notifications
+That's already an advanced topic. This lib has two parts: Android service and the application site. ASAPApplication and ASAPActivity are mediators between your application and the servoe which makes the actual work.
+
+The service informs applications side about changes by sending broadcast. Your can those broadcasts as well. You could also overwrite methods.
+
+```java
+YourActivity extends ASAPActivity {
+...
+    @Override
+    public void asapNotifyOnlinePeersChanged(List<CharSequence> peerList) {
+        super.asapNotifyOnlinePeersChanged(peerList);
+        // now you know a connection(s) are established or broken
+    }
+
+...
+}
+```
+
+Don't forget to call the super method. It would have serious impacts on the lib otherwise. Method names speak for themselves. 
+Look for methods which start with ```asapNotify``` in the [code](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPActivity.java) and hopefully the javadoc if I finally managed to make it online available.
 
 # Direct access to ASAPStorage
 Advanced topic. [TODO]
