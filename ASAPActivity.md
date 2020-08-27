@@ -66,7 +66,7 @@ Both processes can only be switched on. The shut down automatically after less t
 ## Alternative protocols
 We work on that. There are already some prototypical implementation in the library for Wifi Direct. We also plan to support [LoRa](https://en.wikipedia.org/wiki/LoRa) but also Internet protocols, especially e-mail and secure channels via [TOR](https://en.wikipedia.org/wiki/Tor_%28anonymity_network%29).
 
-# Send / Receive ASAP Messages
+# Send ASAP Messages
 ## To anybody
 Your application must be able to produce a byte code message. ASAP is going to transmit this message. 
 
