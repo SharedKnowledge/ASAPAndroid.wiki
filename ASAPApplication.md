@@ -88,3 +88,4 @@ ASAPMessages are sent with [ASAPActivity](../ASAPActivity). It's because of Andr
 
 Algorithms which create messages _without_ user interactions can run in service side and don't need this library at all. They can directly use [ASAPJava](https://github.com/SharedKnowledge/ASAPJava/wiki)
 
+
