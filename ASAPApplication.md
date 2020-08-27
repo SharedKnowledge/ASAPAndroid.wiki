@@ -17,4 +17,18 @@ public class ASAPExampleApplication extends ASAPApplication {
 }
 ```
 
+Let's have a look at the ```formats``` parameter.
 
+Each application has at least one part. Most apps have more. A messenger app has a part that actually exchanges messages. Another part might allow exchanging personal information to manage contact list.
+
+Each of such apps will use its own data structures, let's call them _formats_. You are free to define your own message format, contact information format or whatever. 
+
+You have to inform the ASAPService what formats are supported with your application. Each part of your app must have a unique identifier. 
+
+The [MIME approach](https://en.wikipedia.org/wiki/MIME) comes in handy. You could e.g. use a format like
+
+```application/X-[YourAppPartFormat]```
+
+Looks familiar? HTTP and Webbrowsers makes heavy us of it.
+
+The ```super(formats)``` starts and initializes the ASAPService. You app is no ready to received messages with your announced format.
