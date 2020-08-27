@@ -30,7 +30,7 @@ public class ASAPExampleRootActivity extends ASAPActivity {
         super(ASAPExampleRootActivity.asapApplication);
     }
 ```
-It the same idea. Any further activity would now derive from ```ASAPExampleRootActivity```.
+It is the same idea. Any further activity would now derive from ```ASAPExampleRootActivity```.
 
 # Life cycle
 ASAPActivity performs a number of things when a change in the life cycle happens. It bind and unbinds from the ASAPService on start/resume pause/destroy. It activates or stops issuing broadcasts. You do not have to deal with those things at all. One thing is important:
