@@ -97,7 +97,7 @@ asapApp.removeASAPMessageReceivedListener
         ("application/x-mySuperAppMessenger", yourMessengerListener);
 ```
 # Send messages
-ASAPMessages are sent with [ASAPActivity](../ASAPActivity). It's because of Android: ASAPService send messages which is an Android Service. Such a service can be reached by a Android Activity. It is not a big problem. Most messages are a result of user interactions which happen within an activity. 
+ASAPMessages are sent with [ASAPActivity](./ASAPActivity). It's because of Android: ASAPService send messages which is an Android Service. Such a service can be reached by a Android Activity. It is not a big problem. Most messages are a result of user interactions which happen within an activity. 
 
 Algorithms which create messages _without_ user interactions can run in service side and don't need this library at all. They can directly use [ASAPJava](https://github.com/SharedKnowledge/ASAPJava/wiki)
 
