@@ -1,3 +1,4 @@
+# Constructor
 You have designed your application. You know its parts. You described data structures, know your application logic and have probably a scratch of your front end. You are ready to implement an Android application.
 
 First: Create a _singleton_ class that derives from [ASAPApplication](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPApplication.java). 
@@ -63,4 +64,19 @@ public class ASAPExampleApplication extends ASAPApplication {
     }
 
 }
+```
+# Listener
+ASAP exchanges messages as [ASAPChunks](https://github.com/SharedKnowledge/ASAPJava/wiki#asynchronous-semantic-ad-hoc-protocol-asap---developer-api). There is no need to go into details: A chunk is simply a collection of message of the same ```format``` with the same ```uri```.
+
+You have to register a listener if you want to get informed about newly arrived messages. [ASAPChunkReceivedListener](https://github.com/SharedKnowledge/ASAPJava/wiki#receive-asap-messages) is already explained. In Android, ASAPService receives ASAPMessages and notifies ASAPApplications with broadcasts. You do not have to be concerned about this. You just have to register your listener with the ASAPApplication.
+
+```java
+
+ASAPExampleApplication asapApp = ... // somewhere initialized
+ASAPChunkReceivedListener yourMessengerListener = .. // see ASAPJAva and link above
+
+asapApp.addASAPMessageReceivedListener("application/x-mySuperAppMessenger", yourMessengerListener);
+...
+// to remove
+asapApp.removeASAPMessageReceivedListener("application/x-mySuperAppMessenger", yourMessengerListener);
 ```
