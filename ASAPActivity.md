@@ -1,7 +1,39 @@
-[TODO - work in progress]
+This library is meant to support implementing interactive Android apps. Such applications use activities. 
 
-# code
+Any activity of your application that has anything to do with ASAP, network settings must be a subclass of 
 [ASAPActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPActivity.java)
+
+# Constructor
+ASAPActivities must be constructed with its [ASAPApplication](./ASAPApplication). An ASAPApplication singleton makes it very simple:
+
+```java
+public class YourActivity extends ASAPActivity {
+    public YourActivity() {
+        super(YourASAPApplication.getYourASAPApplication());
+    }
+}
+```
+A variant is chosen in the [example app](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleRootActivity.java). Choose this if I you want to avoid an ASAPApplication singleton.
+
+```java
+public class ASAPExampleRootActivity extends ASAPActivity {
+    public static final String ASAP_EXAMPLE_APPNAME = "ASAP_EXAMPLE_APP";
+    private static ASAPApplication asapApplication;
+
+    static {
+        Collection<CharSequence> formats = new ArrayList<>();
+        formats.add(ASAP_EXAMPLE_APPNAME);
+        ASAPExampleRootActivity.asapApplication = new ASAPExampleApplication(formats);
+    }
+
+    public ASAPExampleRootActivity() {
+        super(ASAPExampleRootActivity.asapApplication);
+    }
+```
+It the same idea.
+
+
+
 
 For that reason: Each activity that makes use of ASAP library functions **must derive** from [ASAPActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPActivity.java) simply by a line like this:
 
