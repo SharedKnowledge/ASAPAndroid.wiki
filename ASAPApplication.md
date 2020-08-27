@@ -32,3 +32,26 @@ The [MIME approach](https://en.wikipedia.org/wiki/MIME) comes in handy. You coul
 Looks familiar? HTTP and Webbrowsers makes heavy us of it.
 
 The ```super(formats)``` starts and initializes the ASAPService. You app is no ready to received messages with your announced format.
+
+It is probably a good idea to implement a singleton / factory method like this
+
+```java
+public class ASAPExampleApplication extends ASAPApplication {
+...
+
+    private static final ASAPExampleApplication singleton = null;
+
+    public ASAPExampleApplication getASAPExampleApplication () {
+        if(ASAPExampleApplication.singleton == null) {
+            Collection<CharSequence> formats = new HashSet();
+            formats.add("application/x-mySuperAppMessenger");
+            formats.add("application/x-mySuperAppContacts");
+
+            ASAPExampleApplication.singleton = new ASAPExampleApplication(formats);
+        }
+
+        return ASAPExampleApplication.singleton;
+    }
+
+}
+```
