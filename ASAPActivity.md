@@ -110,7 +110,13 @@ byte[] message = ...;
 // message would only reach Bob
 yourActivity.sendASAPMessage(appName, uri, message, true);
 ```
-Recipients in ASAP message can be seen as filter. Messages without a recipient list are sent to any peer. Messages with recipients are only transmitted to peers in recipient list. Think of the distributed nature of your decentralized application. There is no server anywhere. By reducing recipients to ```Bob``` this message would only be delivered to Bob. It would **not** put it on a server with some fancy flags asking not to read it. Alice would not send this message to Clara even if she plans to visit Bob. ASAP is like verbal communication. This message would only be sent to Bob directly. Our peer has to encounter Bob to deliver this message.  That's secure. And this should your application be aware of.
+Recipients in ASAP messages can be seen as filter. Messages without a recipient list are sent to any peer. Messages with recipients are only transmitted to peers in recipient list. Think of the distributed nature of your decentralized application. There is no server anywhere. By reducing recipients to ```Bob``` this message would only be delivered to Bob. 
+
+Your app would **not** put it on a server with some fancy flags asking not to read it. Your app would not send this message to Clara even if she plans to visit Bob. ASAP is like verbal communication. This message would only be sent to Bob directly or it would remain on the peer. Our peer has to encounter Bob to deliver this message. That's secure. And this should your application be aware of.
+
+You could implement real high secure messanger apps. You could follow and proof who ever got even wind of the existing of this message. There is no server which could be blamed. This feature hinders message propagation as well. 
+
+Anything comes with a price. Server based applications are often easier to implement but requires you to trust providers. Decentralized systems require a bit more complex algorithms. You get more security in return.
 
 ```createClosedASAPChannel``` defines that each further message with ```appName```and ```uri``` would only be delivered to one of the peers in the recipient list.
 
