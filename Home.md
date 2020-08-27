@@ -21,7 +21,7 @@ This repository is *not* the ASAP implementation. This project provides an Andro
 Version 1 supports Bluetooth as layer 2 protocol. We work on others (Wifi, LoRa but also wide range networks, especially SMTP, TOR etc.).
 
 ## Architectural concepts
-An [ASAPPeer](https://github.com/SharedKnowledge/ASAPJava/wiki#asap-peer) is the central element. It stores, delivers and received messages from other peers. An ASAPPeer runs as a service in this library. It runs in the background, establishes ad-hoc connection whenever possible and allowed. It launches [ASAP sessions](https://github.com/SharedKnowledge/ASAPJava/wiki/ASAP-Session) automatically. 
+An [ASAPPeer](https://github.com/SharedKnowledge/ASAPJava/wiki#asap-peer) is the central element. It stores, delivers and receives messages from other peers. An ASAPPeer runs as a service in this library. It runs in the background, establishes ad-hoc connection whenever possible and allowed. It launches [ASAP sessions](https://github.com/SharedKnowledge/ASAPJava/wiki/ASAP-Session) automatically. 
 
 You application has not to deal with any details of layer 2 protocols, like connection establishment, sending data etc. pp. Your application just sends and receives messages. ASAP makes the store and forwarding. Your application can control the behaviour of the ASAPService, though.
 
