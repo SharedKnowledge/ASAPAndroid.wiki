@@ -35,7 +35,7 @@ It the same idea. Any further activity would now derive from ```ASAPExampleRootA
 # Life cycle
 ASAPActivity performs a number of things when a change in the life cycle happens. It bind and unbinds from the ASAPService on start/resume pause/destroy. It activates or stops issuing broadcasts. You do not have to deal with those things at all. One thing is important:
 
-**Don't forget to call the super method for each lifecycle method.** We try to force you with appropriate code annotations. In case we forgotten. Call super at any time, e.g.
+**Don't forget to call the super method for each lifecycle method.** We try to force you with appropriate code annotations. In case we forgot: Call super at any time, e.g.
 
 ```java
 protected void onStart() {
