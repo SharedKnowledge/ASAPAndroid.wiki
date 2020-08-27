@@ -1,11 +1,20 @@
-[TODO work in progress]
-It is strongly suggested to implement a class that represents you application. Usage of singleton pattern is strongly suggested. Implement such a class and derive from 
-[ASAPApplication](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPApplication.java)
+You have designed your application. You know its parts. You described data structures, know your application logic and have probably a scratch of your front end. You are ready to implement an Android application.
 
-Have a look at 
-[SharkNetApp](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/sharknet/android/SharkNetApp.java) is an example.
+First: Create a _singleton_ class that derives from [ASAPApplication](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPApplication.java). 
 
+Here is our [ASAPExampleApplication](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleApplication.java)
 
-# code
-[ASAPApplication](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPApplication.java)
+```java
+public class ASAPExampleApplication extends ASAPApplication {
+    public ASAPExampleApplication(Collection<CharSequence> formats) {
+        super(formats);
+        this.id = ASAP.createUniqueID();
+    }
+
+    public CharSequence getASAPOwnerID() {
+        return this.id;
+    }
+}
+```
+
 
