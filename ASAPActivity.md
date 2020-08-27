@@ -114,6 +114,8 @@ byte[] message = ...;
 // message would only reach Bob
 yourActivity.sendASAPMessage(appName, uri, message, true);
 ```
+```createClosedASAPChannel``` defines that each further message with ```appName```and ```uri``` would only be delivered to one of the peers with an IDthat is in the recipient list.
+
 Recipients in ASAP messages can be seen as filter. Messages without a recipient list are sent to any peer. Messages with recipients are only transmitted to peers in recipient list. Think of the distributed nature of your decentralized application. There is no server anywhere. By reducing recipients to ```Bob``` this message would only be delivered to Bob. 
 
 Your app would **not** put it on a server with some fancy flags asking not to read it. Your app would not send this message to Clara even if she plans to visit Bob. ASAP is like verbal communication. This message would only be sent to Bob directly or it would remain on the peer. Our peer has to encounter Bob to deliver this message. That's secure. And this should your application be aware of.
@@ -123,8 +125,6 @@ You could implement real high secure messanger apps. You could follow and proof 
 Message encryption helps to relax the situation. It allows to establish groups of trusted peers who are allowed to relay their messages. Encryption would ensure end-to-end security. Group members would be aware of the fact of a message transfer (which can be critical. It is basis of social profiling!) without knowing the actual message content. ASAP allows keeping track of deliverers. Communication gets more transparent. But encryption and certificates that's another topic, see below and [ASAPCertificates](https://github.com/SharedKnowledge/ASAPCertificateExchange).
 
 Anything comes with a price. Server based applications are often easier to implement but requires you to trust providers. Decentralized systems require a bit more complex algorithms. You get more security in return.
-
-```createClosedASAPChannel``` defines that each further message with ```appName```and ```uri``` would only be delivered to one of the peers in the recipient list.
 
 We can implement marvellous and nearly unbreakable applications with this.
 
