@@ -97,6 +97,10 @@ This message is sent to the ASAPService which stores it for further delivery. Th
 
 That's it. Receiver application will be informed with listener about newly arrived messages. 
 
+Leaving recipient list empty establishes an _open channel_. Messages are transmitted to any other peer. That's the first step, though. Peers do not relay messages per default. Your application can decide if peers forward message from other peers with their own. Your application can write their own recipient list inside your message bytes. Your are also free to encrypt your messages. ASAP is just a routing protocol.
+
+Nevertheless, the _closed channel_ concept, restrains this gossip behaviour in the first place. It comes with a price, though.
+
 ## Closed channels
 ```java
 CharSequence appName = "application/x-mySuperAppMessenger";
@@ -114,7 +118,7 @@ Recipients in ASAP messages can be seen as filter. Messages without a recipient 
 
 Your app would **not** put it on a server with some fancy flags asking not to read it. Your app would not send this message to Clara even if she plans to visit Bob. ASAP is like verbal communication. This message would only be sent to Bob directly or it would remain on the peer. Our peer has to encounter Bob to deliver this message. That's secure. And this should your application be aware of.
 
-You could implement real high secure messanger apps. You could follow and proof who ever got even wind of the existing of this message. There is no server which could be blamed. This feature hinders message propagation as well. 
+You could implement real high secure messanger apps. You could follow and proof who ever got even wind of the existing of this message. There is no server which could be blamed. Unfortunately, this feature hinders message propagation as well and an open channel would be better. It depends on your application.
 
 Message encryption helps to relax the situation. It allows to establish groups of trusted peers who are allowed to relay their messages. Encryption would ensure end-to-end security. Group members would be aware of the fact of a message transfer (which can be critical. It is basis of social profiling!) without knowing the actual message content. ASAP allows keeping track of deliverers. Communcation gets more transparent. But encryption and certificates that's another topic, see below and [ASAPCertificates](https://github.com/SharedKnowledge/ASAPCertificateExchange).
 
