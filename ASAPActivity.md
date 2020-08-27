@@ -30,8 +30,41 @@ public class ASAPExampleRootActivity extends ASAPActivity {
         super(ASAPExampleRootActivity.asapApplication);
     }
 ```
-It the same idea.
+It the same idea. Any further activity would now derive from ```ASAPExampleRootActivity```.
 
+# Life cycle
+ASAPActivity performs a number of things when a change in the life cycle happens. It bind and unbinds from the ASAPService on start/resume pause/destroy. It activates or stops issuing broadcasts. You do not have to deal with those things at all. One thing is important:
+
+**Don't forget to call the super method for each lifecycle method.** We try to force you with appropriate code annotations. In case we forgotten. Call super at any time, e.g.
+
+```java
+protected void onStart() {
+    super.onStart(); // really important!
+}
+```
+
+# Layer 2 network management
+This library allows you to ignore nearly any detail of layer 2 connections management. 
+
+
+```java
+YourActivity yourActivity = ..; //
+
+yourActivity.startBluetooth();
+yourActivity.stopBluetooth();
+
+yourActivity.startBluetoothDiscoverable();
+yourActivity.startBluetoothDiscovery();
+```
+Hopefully, it is self-explaining. Bluetooth environment is started and stopped. 
+
+It is tried to re-establish a connection to paired devices in certain intervals as long as the layer 2 protocol is running.
+
+A pairing is made by a discovery procedure, see [Android Developer Guide](https://developer.android.com/guide/topics/connectivity/bluetooth#DiscoverDevices). A device must be discoverable to be found. Devices must look for each other by initiating a discovery.
+Both processes can only be switched on. The shut down automatically after less then a view minutes.
+
+## Bluetooth alternatives
+We work on that. There are already some prototypical implementation in the library for Wifi Direct. We also plan to support [LoRa](https://en.wikipedia.org/wiki/LoRa) but also Internet protocols, especially e-mail and secure channels via [TOR](https://en.wikipedia.org/wiki/Tor_%28anonymity_network%29).
 
 
 
