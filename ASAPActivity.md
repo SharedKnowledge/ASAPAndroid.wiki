@@ -67,7 +67,7 @@ Both processes can only be switched on. The shut down automatically after less t
 We work on that. There are already some prototypical implementation in the library for Wifi Direct. We also plan to support [LoRa](https://en.wikipedia.org/wiki/LoRa) but also Internet protocols, especially e-mail and secure channels via [TOR](https://en.wikipedia.org/wiki/Tor_%28anonymity_network%29).
 
 # Send ASAP Messages
-## To anybody
+## Open channels
 Your application must be able to produce a byte code message. ASAP is going to transmit this message. 
 
 ```java
@@ -116,26 +116,37 @@ Recipients in ASAP message can be seen as filter. Messages without a recipient l
 
 We can implement marvellous and nearly unbreakable applications with this.
 
-# Direct interacting with ASAPStorage
+# Receiving ASAP Messages
+## ASAPChunkReceivedListener
+You have to implement a listener and subscribe with your ASAPApplication object, see [description](https://github.com/SharedKnowledge/ASAPAndroid/wiki/ASAPApplication#listener)
+
+## ASAPUriContentChangedListener
+ASAPUriContentChangedListener is another listener which can be subscribed to ASAPApplication
+
+```java
+// somewhere initialized
+ASAPExampleApplication asapApp = ... ;
+ASAPUriContentChangedListener yourUriListener = new YourUriListener();
+asapApp.ASAPUriContentChangedListener("application/x-mySuperAppMessenger", yourUriListener);
+
+...
+public class YourUriListener implements ASAPUriContentChangedListener {
+...
+    public void asapUriContentChanged(CharSequence uri) {
+        // do something, e.g. redraw chat activitiy   
+    }
+ ...
+}
+```
+This listener notifies about incoming message with a uri. Your application is informed that one or more messages tagged with this uri arrived. Messages itself are not propagated. This variant is useful if your application directly access the ASAPStorage which is another topic.
+
+# Notifications
+
+# Direct access to ASAPStorage
 Advanced topic. [TODO]
 
 # Message encryption
 Advanced topic. [TODO]
-
-### receiving an asap message
-Actually, ASAPService received a message in an ASAP session most probably in an ad-hoc network. The service stores this message and notifies listeners about a new arrival.
-
-[ASAPApplication](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPApplication.java) encapsulates that process. It is assumed, you have implemented a class that derives from ASAPApplication. You can now add an [ASAPMessageReceivedListener](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPMessageReceivedListener.java) listeners with it.
-
-<pre><code>ASAPApplication yourASAPApp = ...;
-ASAPMessageReceivedListener listener = ...;
-yourASAPApp.addASAPMessageReceivedListener("yourURI", listener);
-</pre></code>
-
-The listener has to implement a single method
-`void asapMessagesReceived(ASAPMessages messages);`
-
-The parameter provides access to a number of (in that case newly arrived) messages, see [ASAPMessages](https://github.com/SharedKnowledge/ASAPJava/blob/master/src/net/sharksystem/asap/apps/ASAPMessages.java) 
 
 # Example
 This repository contains an example which was implemented for testing purpose only, see [example package](https://github.com/SharedKnowledge/ASAPAndroid/tree/master/app/src/main/java/net/sharksystem/asap/android/example) and namely [ASAPExampleActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleActivity.java)
