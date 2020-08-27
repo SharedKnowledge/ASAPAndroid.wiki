@@ -37,7 +37,16 @@ It is probably a good idea to implement a singleton / factory method like this
 
 ```java
 public class ASAPExampleApplication extends ASAPApplication {
-...
+public class ASAPExampleApplication extends ASAPApplication {
+    // make it private - see singleton pattern.
+    private ASAPExampleApplication(Collection<CharSequence> formats) {
+        super(formats);
+        this.id = ASAP.createUniqueID();
+    }
+
+    public CharSequence getASAPOwnerID() {
+        return this.id;
+    }
 
     private static final ASAPExampleApplication singleton = null;
 
