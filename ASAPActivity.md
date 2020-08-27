@@ -110,56 +110,17 @@ byte[] message = ...;
 // message would only reach Bob
 yourActivity.sendASAPMessage(appName, uri, message, true);
 ```
+Recipients in ASAP message can be seen as filter. Messages without a recipient list are sent to any peer. Messages with recipients are only transmitted to peers in recipient list. Think of the distributed nature of your decentralized application. There is no server anywhere. By reducing recipients to ```Bob``` this message would only be delivered to Bob. It would **not** put it on a server with some fancy flags asking not to read it. Alice would not send this message to Clara even if she plans to visit Bob. ASAP is like verbal communication. This message would only be sent to Bob directly. Our peer has to encounter Bob to deliver this message.  That's secure. And this should your application be aware of.
 
+```createClosedASAPChannel``` defines that each further message with ```appName```and ```uri``` would only be delivered to one of the peers in the recipient list.
+
+We can implement marvellous and nearly unbreakable applications with this.
 
 # Direct interacting with ASAPStorage
 Advanced topic. [TODO]
 
-
-For that reason: Each activity that makes use of ASAP library functions **must derive** from [ASAPActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPActivity.java) simply by a line like this:
-
-`public class YourActivity extends ASAPActivity`.
-
-[SettingsActivity](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/sharknet/android/settings/SettingsActivity.java) is an example
-
-ASAPActivity has a single constructor that requires a reference to you ASAPApplication, see above.
-Using the singleton pattern, a code can look like this:
-
-<pre><code>public SettingsActivity() {
-    super(SharkNetApp.getSharkNetApp());
-}
-</pre></code>
-
-### call life cycle methods
-Whenever you implement a life cycle method like `onStart()` make sure that the super method is always called:
-
-<pre><code>@Override
-    protected void onStart() {
-        super.onStart(); // call super method
-        // do something for your own app
-    }
-</pre></code>
-
-See e.g. [SettingsActivity](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/sharknet/android/settings/SettingsActivity.java)
-
-### send an asap message
-Sending a message is pretty simple with a derived class of ASAPActivity.
-
-ASAPApp send their message to the ASAPService with the library. ASAPService will deliver that message as soon as an appropriate device showed and created a connection. That process is hidden from developers. Just call sendASAPMessage on your ASAPActivity.
-
-Example:
-<pre><code>ASAPActivity yourASAPActivity = ...;
-Collection<CharSequence> recipients = ...;
-byte[] yourMessage = ...;
-yourASAPActivity.sendASAPMessage(
-    "yourAppName", 
-    "yourSchema://RestOfYOURUri", 
-     recipients, 
-     message);
-</pre></code>
-Parameters must not be null or have length of zero.
-
-You must specify a name for your application. You can define a URI to identify context (semantics) of your message. Currently, only one recipient can be set. That is considered an architectural bug and will be fixed asap. In most cases, there is no need to set an era explicitely. 
+# Message encryption
+Advanced topic. [TODO]
 
 ### receiving an asap message
 Actually, ASAPService received a message in an ASAP session most probably in an ad-hoc network. The service stores this message and notifies listeners about a new arrival.
