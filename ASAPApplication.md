@@ -71,14 +71,20 @@ ASAP exchanges messages as [ASAPChunks](https://github.com/SharedKnowledge/ASAPJ
 You have to register a listener if you want to get informed about newly arrived messages. [ASAPChunkReceivedListener](https://github.com/SharedKnowledge/ASAPJava/wiki#receive-asap-messages) is already explained. In Android, ASAPService receives ASAPMessages and notifies ASAPApplications with broadcasts. You do not have to be concerned about this. You just have to register your listener with the ASAPApplication.
 
 ```java
+// somewhere initialized
+ASAPExampleApplication asapApp = ... ;
+ // see ASAPJAva and link above
+ASAPChunkReceivedListener yourMessengerListener = ...;
 
-ASAPExampleApplication asapApp = ... // somewhere initialized
-ASAPChunkReceivedListener yourMessengerListener = .. // see ASAPJAva and link above
-
-asapApp.addASAPMessageReceivedListener("application/x-mySuperAppMessenger", 
-                                       yourMessengerListener);
+asapApp.addASAPMessageReceivedListener
+        ("application/x-mySuperAppMessenger", yourMessengerListener);
 ...
 // to remove
-asapApp.removeASAPMessageReceivedListener("application/x-mySuperAppMessenger", 
-                                          yourMessengerListener);
+asapApp.removeASAPMessageReceivedListener
+        ("application/x-mySuperAppMessenger", yourMessengerListener);
 ```
+# Send messages
+ASAPMessages are sent with [ASAPActivity](../ASAPActivity). It's because of Android: ASAPService send messages which is an Android Service. Such a service can be reached by a Android Activity. It is not a big problem. Most messages are a result of user interactions which happen within an activity. 
+
+Algorithms which create messages _without_ user interactions can run in service side and don't need this library at all. They can directly use [ASAPJava](https://github.com/SharedKnowledge/ASAPJava/wiki)
+
