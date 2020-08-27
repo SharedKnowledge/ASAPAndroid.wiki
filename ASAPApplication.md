@@ -66,7 +66,7 @@ public class ASAPExampleApplication extends ASAPApplication {
 }
 ```
 ## ID?
-What is this id-thing? ```this.id = ASAP.createUniqueID();``` and 
+What is this id-thing?
 
 ```java
     ...
