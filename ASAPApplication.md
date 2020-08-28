@@ -76,7 +76,7 @@ What is this id-thing?
         return this.id;
     }
 ```
-Very good question. We try to get ride of as asap. It is bad design on our site. For the time being: Please copy those lines. Thank you.
+Very good question. We try to get rid of as asap. It is bad design on our site. For the time being: Please copy those lines. Thank you.
 
 # Listener
 ASAP exchanges messages as [ASAPChunks](https://github.com/SharedKnowledge/ASAPJava/wiki#asynchronous-semantic-ad-hoc-protocol-asap---developer-api). There is no need to go into details: A chunk is simply a collection of message of the same ```format``` with the same ```uri```.
