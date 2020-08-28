@@ -96,6 +96,8 @@ asapApp.addASAPMessageReceivedListener
 asapApp.removeASAPMessageReceivedListener
         ("application/x-mySuperAppMessenger", yourMessengerListener);
 ```
+Activities will listen for incoming messages in most cases. Don't forget activity lifecycle. It is often a good idea to add listeners with onCreate(), onStart() or onResume() and remove them with on onPause(), onDestroy(). But you will figure out what's best.
+
 # Send messages
 ASAPMessages are sent with [ASAPActivity](./ASAPActivity). It's because of Android: ASAPService send messages which is an Android Service. Such a service can be reached by a Android Activity. It is not a big problem. Most messages are a result of user interactions which happen within an activity. 
 
