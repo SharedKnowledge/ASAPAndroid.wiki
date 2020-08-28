@@ -76,6 +76,6 @@ The final steps are handcraft.
 
 Now, you are ready to implement. There is no advice for GUI design here. In terms of [MVC](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller): This lib helps to implement model and control. It makes any communication for you.
 
-Now, have a look in [ASAPApplication](../ASAPApplication) and [ASAPActivity](../ASAPActivitiy). Afterwards have a look in an [example app](https://github.com/SharedKnowledge/ASAPAndroid/tree/master/app/src/main/java/net/sharksystem/asap/android/example)
+Now, have a look in [ASAPApplication](./ASAPApplication) and [ASAPActivity](./ASAPActivitiy). Afterwards have a look in an [example app](https://github.com/SharedKnowledge/ASAPAndroid/tree/master/app/src/main/java/net/sharksystem/asap/android/example)
 
 If you like, have a look in our more complex ASAP based messenger [SharkNet2](https://github.com/SharedKnowledge/SharkNet2Android/wiki) (which is and probably will always be work in progress).
