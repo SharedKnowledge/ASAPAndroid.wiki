@@ -3,9 +3,9 @@ The Asynchronous Semantic Ad-hoc Protocol (ASAP) is address and content-based ro
 
 Some apps want to deliver messages from phone to phone with an ad-hoc network, like Bluetooth. Some even want a hop-to-hop feature, like A sends something to B, B to C and so forth. 
 
-Classic ad-hoc network routing protocols (like DSDV, DSR) do not fit exactly. They look for an existing route from A to C at a specific moment. But what if B moves, has first a connection with A which get lost and finally connects with C. There would never be a route from A to C over B at _one_ moment in time. We talk about _delayed_ ad-hoc networks. B could transmit the message anyway. But not with an ad-hoc network routing protocol.
+Classic ad-hoc network routing protocols (like DSDV, DSR) do not fit exactly. They look for an existing route from A to C at a specific moment. But what if B moves, has first a connection with A which get lost and finally connects with C. There would never be a route from A to C over B at _one_ moment in time. We talk about _time shifted_ ad-hoc networks. B could transmit the message anyway. But not with an ad-hoc network routing protocol.
 
-BTW, human society always was such an ad-hoc network. We meet, talk, meet others, talk again... Call it gossip. We call it _routing in large scale delayed ad-hoc networks_.
+BTW, human society always was such an ad-hoc network. We meet, talk, meet others, talk again... Call it gossip. We call it _routing in large scale time shifted ad-hoc networks_.
 
 The good old  [SMTP](https://en.wikipedia.org/wiki/Simple_Mail_Transfer_Protocol) follows the store-and-forward concept to deliver e-mails from host to host. ASAP follows that idea. But it does not require Internet. It only requires point-to-point protocols, regardless of their reliability. UDP is fine. TCP is good as well. A secured channel via TOR is even better. Bluetooth works as well as Wifi Direct, LoRa etc. pp. ASAP has no requirements at all. Connection breakdown is considered normal. ASAP does not assume that a connection to another peer can be re-established. ASAP works like it's other meaning implies: It delivers messages as soon as possible.
 
