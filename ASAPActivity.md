@@ -25,9 +25,9 @@ We have a classical chicken-egg-problem. This one has a clear answer, though. Th
 An ASAPApplication must be constructed with an activity. An ASAPActivity must be constructed with an ASAPApplication. There is just one solution: That initial activity is not subclass of ASAPActivity. It's a simple solution, [see here](./ASAPApplication#initial-activity).
 
 # Life cycle
-ASAPActivity performs a number of things when a change in the life cycle happens. It bind and unbinds from the ASAPService on start/resume pause/destroy. It activates or stops issuing broadcasts. You do not have to deal with those things at all. One thing is important:
+ASAPActivity performs a number of things when a change in the life cycle happens. It binds and unbinds from the ASAPService on start/resume pause/destroy. It activates or stops issuing broadcasts. You do not have to deal with those things at all. One thing is important if you also plan to overwrite life-cyle-methods.
 
-**Don't forget to call the super method for each lifecycle method.** We try to force you with appropriate code annotations. In case we forgot: Call super at any time, e.g.
+**Don't forget to call the super method.** We try to force you with appropriate code annotations. In case we have forgotten: Call super at any time, e.g.
 
 ```java
 protected void onStart() {
