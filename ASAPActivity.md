@@ -1,36 +1,28 @@
-This library is meant to support implementing interactive Android apps. Such applications use activities. 
-
-Any activity of your application that has anything to do with ASAP, network settings must be a subclass of 
+This library is meant to support implementing interactive Android apps. Such applications use activities. Any activity of your application that has anything to do with ASAP **must** be a subclass of 
 [ASAPActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPActivity.java)
 
 # Constructor
-ASAPActivities must be constructed with its [ASAPApplication](./ASAPApplication). An ASAPApplication singleton makes it very simple:
+ASAPActivities must be constructed with its [ASAPApplication](./ASAPApplication). 
 
-```java
-public class YourActivity extends ASAPActivity {
-    public YourActivity() {
-        super(YourASAPApplication.getYourASAPApplication());
-    }
-}
-```
-A variant is chosen in the [example app](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleRootActivity.java). Choose this if I you want to avoid an ASAPApplication singleton.
+Here is code from our [example application](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleRootActivity.java). Less code is hardly possible:
 
 ```java
 public class ASAPExampleRootActivity extends ASAPActivity {
-    public static final String ASAP_EXAMPLE_APPNAME = "ASAP_EXAMPLE_APP";
-    private static ASAPApplication asapApplication;
-
-    static {
-        Collection<CharSequence> formats = new ArrayList<>();
-        formats.add(ASAP_EXAMPLE_APPNAME);
-        ASAPExampleRootActivity.asapApplication = new ASAPExampleApplication(formats);
-    }
-
     public ASAPExampleRootActivity() {
-        super(ASAPExampleRootActivity.asapApplication);
+        super(ASAPExampleApplication.getASAPApplication());
     }
+}
 ```
-It is the same idea. Any further activity would now derive from ```ASAPExampleRootActivity```.
+We have defined a _root_ activity for our application. The _real_ activities (those with application logic) can derive from it. There is no need for a constructor any longer, see e.g. [ASAPExampleActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleActivity.java). 
+
+Two aspects are important: First, it is maybe just an interesting fact that ```getASAPApplication()``` is derived from ASAPApplication. It refers to an ASAPApplication object after initialization.
+
+And here is the second and more important issue.
+
+## Initial activity 
+We have a classical chicken-egg-problem. This one has a clear answer, though. That's the problem:
+
+An ASAPApplication must be constructed with an activity. An ASAPActivity must be constructed with an ASAPApplication. There is just one solution: That initial activity is not subclass of ASAPActivity. It's a simple solution.
 
 # Life cycle
 ASAPActivity performs a number of things when a change in the life cycle happens. It bind and unbinds from the ASAPService on start/resume pause/destroy. It activates or stops issuing broadcasts. You do not have to deal with those things at all. One thing is important:
