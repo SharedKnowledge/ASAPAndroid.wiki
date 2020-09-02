@@ -22,7 +22,7 @@ And here is the second and more important issue.
 ## Initial activity 
 We have a classical chicken-egg-problem. This one has a clear answer, though. That's the problem:
 
-An ASAPApplication must be constructed with an activity. An ASAPActivity must be constructed with an ASAPApplication. There is just one solution: That initial activity is not subclass of ASAPActivity. It's a simple solution.
+An ASAPApplication must be constructed with an activity. An ASAPActivity must be constructed with an ASAPApplication. There is just one solution: That initial activity is not subclass of ASAPActivity. It's a simple solution, [see here](./ASAPApplication#initial-activity).
 
 # Life cycle
 ASAPActivity performs a number of things when a change in the life cycle happens. It bind and unbinds from the ASAPService on start/resume pause/destroy. It activates or stops issuing broadcasts. You do not have to deal with those things at all. One thing is important:
