@@ -105,19 +105,6 @@ public class InitActivity extends AppCompatActivity {
 ```
 We initialize the application. Is an owner already set. If so, we leave the activity an launch another one. We stick with this activity otherwise and ask for user information (not to be seen in the snipplet above but [here](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/sharknet/android/InitActivity.java)).
 
-## ID?
-What is this id-thing?
-
-```java
-    ...
-    this.id = ASAP.createUniqueID();
-    ...
-    public CharSequence getASAPOwnerID() {
-        return this.id;
-    }
-```
-Very good question. We try to get rid of as asap. It is bad design on our site. For the time being: Please copy those lines. Thank you.
-
 # Listener
 ASAP exchanges messages as [ASAPChunks](https://github.com/SharedKnowledge/ASAPJava/wiki#asynchronous-semantic-ad-hoc-protocol-asap---developer-api). There is no need to go into details: A chunk is simply a collection of message of the same ```format``` with the same ```uri```.
 
@@ -142,5 +129,4 @@ Activities will listen for incoming messages in most cases. Don't forget activit
 ASAPMessages are sent with [ASAPActivity](./ASAPActivity). It's because of Android: ASAPService send messages which is an Android Service. Such a service can be reached by a Android Activity. It is not a big problem. Most messages are a result of user interactions which happen within an activity. 
 
 Algorithms which create messages _without_ user interactions can run in service side and don't need this library at all. They can directly use [ASAPJava](https://github.com/SharedKnowledge/ASAPJava/wiki)
-
 
