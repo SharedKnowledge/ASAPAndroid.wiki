@@ -27,7 +27,7 @@ You application has not to deal with any details of layer 2 protocols, like conn
 
 Android applications can send messages to services. Service use broadcast to notify activities. We use the same concept in the library and hide those details from you application.
 
-The [ASAPApplication](../ASAPApplication) is the application side proxy of the ASAPPeer running in the service. You must implement a _singleton_ class that is a aubclass of ASAPApplication. Example code follows later.
+The [ASAPApplication](./ASAPApplication) is the application side proxy of the ASAPPeer running in the service. You must implement a _singleton_ class that is a aubclass of ASAPApplication. Example code follows later.
 
 ASAP messages are exchanged whenever peers [encounter](https://github.com/SharedKnowledge/ASAPJava/wiki/ASAP-Session) each other. Your app stores messages. The ASAPService performs that exchange and notifies ASAPApplication about received data. You implement a listener and subscribe with ASAPApplication.
 
