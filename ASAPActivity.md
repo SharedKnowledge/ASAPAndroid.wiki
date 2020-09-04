@@ -1,5 +1,5 @@
 This library is meant to support implementing interactive Android apps. Such applications use activities. Any activity of your application that has anything to do with ASAP **must** be a subclass of 
-[ASAPActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPActivity.java)
+[ASAPActivity](http://sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPActivity.html)
 
 # Constructor
 ASAPActivities must be constructed with its [ASAPApplication](./ASAPApplication). 
@@ -164,7 +164,7 @@ YourActivity extends ASAPActivity {
 ```
 
 Don't forget to call the super method. It would have serious impacts on the lib otherwise. Method names speak for themselves. 
-Look for methods which start with ```asapNotify``` in the [code](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPActivity.java) and hopefully the javadoc if I finally managed to make it online available.
+Look for methods which start with ```asapNotify``` in the [javadoc]http://sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPActivity.html).
 
 ## Direct access to ASAPStorage
 Advanced topic. [TODO]
