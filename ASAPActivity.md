@@ -1,5 +1,5 @@
 This library is meant to support implementing interactive Android apps. Such applications use activities. Any activity of your application that has anything to do with ASAP **must** be a subclass of 
-[ASAPActivity](http://sharksystem.net/asap/javadocASAPAndroid/)
+[ASAPActivity](http://sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPActivity.html)
 
 # Constructor
 ASAPActivities must be constructed with its [ASAPApplication](./ASAPApplication). 
