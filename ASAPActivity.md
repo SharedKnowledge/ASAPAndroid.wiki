@@ -164,7 +164,7 @@ YourActivity extends ASAPActivity {
 ```
 
 Don't forget to call the super method. It would have serious impacts on the lib otherwise. Method names speak for themselves. 
-Look for methods which start with ```asapNotify``` in the [javadoc]http://sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPActivity.html).
+Look for methods which start with ```asapNotify``` in the [javadoc](http://sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPActivity.html).
 
 ## Direct access to ASAPStorage
 Advanced topic. [TODO]
