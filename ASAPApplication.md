@@ -1,6 +1,6 @@
 You have designed your application. You know its parts. You described data structures, know your application logic and have probably a scratch of your front end. You are ready to implement an Android application.
 
-This library has two parts. An ASAP peer runs within a service (in short: the _ASAPService_). Once it is started, it establishes connections two other peers and runs ASAP session. You wont be bothered by this service. [ASAPApplication](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/apps/ASAPApplication.java) is your facade. It is a facade that makes it easy communicate with the ASAPService.
+This library has two parts. An ASAP peer runs within a service (in short: the _ASAPService_). Once it is started, it establishes connections two other peers and runs ASAP session. You wont be bothered by this service. [ASAPApplication](http://sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPApplication.html) is your facade. It is a facade that makes it easy communicate with the ASAPService.
 
 You should implement a [singleton](https://de.wikipedia.org/wiki/Singleton) that derives from ASAPApplication. 
 
