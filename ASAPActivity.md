@@ -114,7 +114,7 @@ Your app would **not** put it on a server with some fancy flags asking not to re
 
 You could implement real high secure messanger apps. You could follow and proof who ever got even wind of the existing of this message. There is no server which could be blamed. Unfortunately, this feature hinders message propagation as well and an open channel would be better. It depends on your application.
 
-Message encryption helps to relax the situation. It allows to establish groups of trusted peers who are allowed to relay their messages. Encryption would ensure end-to-end security. Group members would be aware of the fact of a message transfer (which can be critical. It is basis of social profiling!) without knowing the actual message content. ASAP allows keeping track of deliverers. Communication gets more transparent. But encryption and certificates that's another topic, see below and [ASAPCertificates](https://github.com/SharedKnowledge/ASAPCertificateExchange).
+Message encryption helps to relax the situation. It allows to establish groups of trusted peers who are allowed to relay their messages. Encryption would ensure end-to-end security. Group members would be aware of the fact of a message transfer (which can be critical. It is basis of social profiling!) without knowing the actual message content. ASAP allows keeping track of deliverers. Communication gets more transparent. But encryption and certificates that's another topic, see below and [ASAPCertificates](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki).
 
 Anything comes with a price. Server based applications are often easier to implement but requires you to trust providers. Decentralized systems require a bit more complex algorithms. You get more security in return.
 
