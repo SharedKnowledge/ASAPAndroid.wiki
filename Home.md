@@ -13,7 +13,7 @@ Each ASAP message can (no _must_) have a sender, recipient(s) and a uri. The lat
 
 We use the term _peer_ with ASAP due to the lack of a better name. ASAP is not basis of a Peer-to-Peer system, though. A P2P system is meant to optimize throughput of a network by an adaptive data allocation strategy. ASAP is much easier. An ASAP peer has got data. It can transmit and received data. That's it. Your app can make more of it.
 
-Your messages could be chat messages, smart contracts, a certificate. Any app that can work by exchanging message is an ASAP app. As we could see, ASAP mimics verbal communication in a very rudimentary way. Anything that can be done by verbal communication can be blueprint of a ASAP application. We would not introduce an artifical server which does not exist in human verbal communication. We would implement it the same way we talk. It would be as secure as a private verbal conversation.
+Your messages could be chat messages, smart contracts, a certificate. Any distributed app that can work by exchanging messages between its parts is an ASAP app. ASAP mimics verbal communication in a very rudimentary way. Anything that can be done by verbal communication can be a blueprint of an ASAP application. We would not introduce an artifical server which does not exist in human verbal communication. We would implement it the same way we talk. It would be as secure as a private verbal conversation.
 
 Before you begin, have a look at the [ASAP wiki](https://github.com/SharedKnowledge/ASAPJava/wiki) to learn the view core concepts.
 This repository is *not* the ASAP implementation. This project provides an Android library for a (hopefully) convinient way to build decentralized systems with Android.
