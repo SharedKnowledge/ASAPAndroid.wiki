@@ -16,7 +16,7 @@ We use the term _peer_ with ASAP due to the lack of a better name. ASAP is not b
 Your messages could be chat messages, smart contracts, a certificate. Any distributed app that can work by exchanging messages between its parts is an ASAP app. ASAP mimics verbal communication in a very rudimentary way. Anything that can be done by verbal communication can be a blueprint of an ASAP application. We would not introduce an artifical server which does not exist in human verbal communication. We would implement it the same way we talk. It would be as secure as a private verbal conversation.
 
 Before you begin, have a look at the [ASAP wiki](https://github.com/SharedKnowledge/ASAPJava/wiki) to learn the view core concepts.
-This repository is *not* the ASAP implementation. This project provides an Android library for a (hopefully) convinient way to build decentralized systems with Android.
+This repository is *not* the ASAP implementation. It runs an ASAPPeer as a service and offers methods to control it. Releases contain the ASAPJava library. Choose this library for an convinient way to build decentralized apps with Android which have a user interface. Choose ASAPJava to build a standalone project or an Android service.
 
 Version 1 supports Bluetooth as layer 2 protocol. We work on others (Wifi, LoRa but also wide range networks, especially SMTP, TOR etc.).
 
