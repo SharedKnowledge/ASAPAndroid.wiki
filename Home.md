@@ -1,3 +1,5 @@
+[Intro]
+
 # Intro
 The Asynchronous Semantic Ad-hoc Protocol (ASAP) is address and content-based routing protocol for large scaled ad-hoc networks. OK, now in English:
 
@@ -73,4 +75,4 @@ Now, have a look in [ASAPApplication](./ASAPApplication) and [ASAPActivity](./AS
 If you like, have a look in our more complex ASAP based messenger [SharkNet2](https://github.com/SharedKnowledge/SharkNet2Android/wiki) (which is and probably will always be work in progress).
 
 ## Setup the Android Studio 
-[This movie](sharksystem.net/asap/SetupNewASAPAppProject.mkv) shows how to set up Android Studio to become ready for a new ASAP. application.
+[This movie](http://www.sharksystem.net/asap/SetupNewASAPAppProject.mkv) shows how to set up Android Studio to become ready for a new ASAP. application.
