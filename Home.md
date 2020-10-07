@@ -35,16 +35,8 @@ Android activities play an important role in those scenarios. The manage to get 
 
 It is actually pretty simple to implement a Bluetooth based messenger with this library. The [example code](https://github.com/SharedKnowledge/ASAPAndroid/tree/master/app/src/main/java/net/sharksystem/asap/android/example) code consists of four classes which are not very complicated. The complex stuff is hidden in this library. As it should be.
 
-## Creating / Installing the library
-This project is meant to be used as library. Check out the code an compile it into a lib. Make sure that the build.gradle file in your app folder (!) contains a line like that:
-
-`apply plugin: 'com.android.library'`
-
-You can also download a released version, see [ASAPAndroid-Release](https://github.com/SharedKnowledge/ASAPAndroid/releases)
-
-Import the library in your Android application as new module. See Android-Studio reference how to add modules to your application.
-
 # Implement you app
+
 ## Design communication
 Your first job is to design your application. 
 
@@ -79,3 +71,6 @@ Now, you are ready to implement. There is no advice for GUI design here. In term
 Now, have a look in [ASAPApplication](./ASAPApplication) and [ASAPActivity](./ASAPActivity). Afterwards have a look in an [example app](https://github.com/SharedKnowledge/ASAPAndroid/tree/master/app/src/main/java/net/sharksystem/asap/android/example)
 
 If you like, have a look in our more complex ASAP based messenger [SharkNet2](https://github.com/SharedKnowledge/SharkNet2Android/wiki) (which is and probably will always be work in progress).
+
+## Setup the Android Studio 
+[This movie](sharksystem.net/asap/SetupNewASAPAppProject.mkv) shows how to set up Android Studio to become ready for a new ASAP. application.
