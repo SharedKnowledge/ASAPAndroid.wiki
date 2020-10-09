@@ -42,7 +42,7 @@ Android activities play an important role in those scenarios. The manage to get 
 It is actually pretty simple to implement a Bluetooth based messenger with this library. The [example code](https://github.com/SharedKnowledge/ASAPAndroid/tree/master/app/src/main/java/net/sharksystem/asap/android/example) code consists of four classes which are not very complicated. The complex stuff is hidden in this library. As it should be.
 
 # Implement your own ASAP app
-A little movie gives an overview what you had to do to use ASAP - and what you would gain in return ([German](http://www.sharksystem.net/asap/BuildYourOwnASAPApp_ger.mkv) / English (not yet).
+A little movie gives an overview what you had to do to use ASAP - and what you would gain in return ([German](http://www.sharksystem.net/asap/BuildYourOwnASAPApp_ger.mkv) / [English](http://www.sharksystem.net/asap/BuildYourOwnASAPApp.mkv).
 
 ## Design communication
 Your first job is to design your application. 
