@@ -82,8 +82,24 @@ If you like, have a look in our more complex ASAP based messenger [SharkNet2](ht
 There is also a way to **mock an ASAP session**. [Here is a JUnit example](https://github.com/SharedKnowledge/ASAPJava/blob/master/test/net/sharksystem/asap/mock/ASAPMockUsage.java). A movie ([German](http://www.sharksystem.net/asap/MockASAPSession_ger.mkv) / English (comes soon)) explains the idea of this little mocking class.
 
 **Very important: permissions.** Please, add permission in your manifest file, e.g. like this
+```java
+<!-- ASAPEngine needs to write in files -->
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
+<!-- ASAP requires networks access ->
+<uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
+<!-- if you plan to use Wifi direct -->
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+<uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+
+<!-- if you plan to use Bluetooth -->
+<uses-permission android:name="android.permission.BLUETOOTH" />
+<uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+```
 
 ## Setup Android Studio 
 [This movie](http://www.sharksystem.net/asap/SetupNewASAPAppProject.mkv) shows how to set up Android Studio to become ready for a new ASAP. application.
