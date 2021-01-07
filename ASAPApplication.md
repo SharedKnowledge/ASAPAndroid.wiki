@@ -5,36 +5,43 @@ This library has two parts. An ASAP peer runs within a service (in short: the _A
 You should implement a [singleton](https://de.wikipedia.org/wiki/Singleton) that derives from ASAPApplication. 
 
 # Initialization
-Setting up an application can be very easy but also painstaking. Setting up an ASAPApplication has always two steps:
+Setting up an application can be very easy but also painstaking. It is fairly straightforward with this lib, though. 
+There are two steps:
 
-* set up application side - create the ASAPApplication object
-* start ASAPService
+* create the ASAPApplication object
+* launch ASAP service
 
-We suggest to implement factory methods. Here is a part of our [ASAPExampleApplication](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleApplication.java)
+We strongly suggest to follow that pattern below. Implement a class that derives from ASAPApplication and implement a static method that is called during setup of your application. Here is a part of our [ASAPExampleApplication](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleApplication.java) which works fine.
+
+One hint: ASAPApplication behaves as singleton and so does your derived class. An object reference to your newly created object is kept as singleton in the ASAPApplication constructor ```super(formats, initialActivity);```. There is no need for you to implement the singleton pattern. It is already done.
 
 ```java
 public class ASAPExampleApplication extends ASAPApplication {
     public static final String ASAP_EXAMPLE_APPNAME = "ASAP_EXAMPLE_APP";
-    private static ASAPExampleApplication instance = null;
 
+    // your constructor
+    private ASAPExampleApplication(Collection<CharSequence> formats, Activity initialActivity) {
+        /* call super constructor - object reference of this newly created is kept and can be retrieved by 
+           calling ASAPApplication .getASAPApplication
+        */
+        super(formats, initialActivity);
+
+    }
     static ASAPExampleApplication initializeASAPExampleApplication(Activity initialActivity) {
-        if(ASAPExampleApplication.instance == null) {
+        // ASAPApplication object already created?
+        if(!ASAPApplication.asapApplicationInitialized()) {
             Collection<CharSequence> formats = new ArrayList<>();
             formats.add(ASAP_EXAMPLE_APPNAME);
 
-            // create object - set up application side
-            ASAPExampleApplication.instance = new ASAPExampleApplication(formats, initialActivity);
+            // create object - call super constructor in your constructor which remembers this (your) object
+            new ASAPExampleApplication(formats, initialActivity);
 
             // step 2 - launch ASAPService
-            ASAPExampleApplication.instance.startASAPApplication();
+            ASAPApplication.getASAPApplication().startASAPApplication();
         } // else - already initialized - nothing happens.
 
-        return ASAPExampleApplication.instance;
-    }
-
-    private ASAPExampleApplication(Collection<CharSequence> formats, Activity initialActivity) {
-        super(formats, initialActivity);
-
+        // return your newly created ASAPApplication object
+        return (ASAPExampleApplication) ASAPApplication.getASAPApplication();
     }
 }
 ```
