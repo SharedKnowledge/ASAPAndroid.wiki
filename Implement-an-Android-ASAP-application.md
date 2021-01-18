@@ -25,4 +25,43 @@ There are two classes on application side which handle communication with servic
 
 There seams to be a chicken-egg-problem: An activity is required to setup the ASAPAndroidPeer. Each ASAPActivity (and derived classes) can only be created after an [ASAPAndroidPeer](http://www.sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPAndroidPeer.html) has successfully been set up. The solution is very simple: There must be an initial activity that does not derive from ASAPActivity which sets up the systems. Afterwards it launches another activity. 
 
-Follow this rule of thumb: Derive any of your activities from ASAPActivity but this initial one. Here is an example of such an initial activity. 
+Follow this rule of thumb: Derive any of your activities from [ASAPActivity](http://www.sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPActivity.html) but this initial one. Here is an example of such an initial activity. 
+
+```java
+public class ASAPInitialExampleActivity extends AppCompatActivity {
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        try {
+            // step 1: initialize ASAP peer (application side)
+            if(!ASAPAndroidPeer.peerInitialized()) {
+                Collection<CharSequence> formats = new ArrayList<>();
+                formats.add(ExampleAppDefinitions.ASAP_EXAMPLE_APPNAME);
+                // generate a name for this peer
+                String peerName = ASAP.createUniqueID();
+                ASAPAndroidPeer.initializePeer(peerName, formats, this);
+            }
+
+            // step 2: launch whole system (and ASAP peer service side)
+            if(!ASAPAndroidPeer.peerStarted()) {
+                ASAPAndroidPeer.startPeer();
+            }
+        } catch (IOException | ASAPException e) {
+            e.printStackTrace();
+        }
+
+        // launch real first activity
+        this.finish();
+        Intent intent = new Intent(this, ASAPExampleActivity.class);
+        this.startActivity(intent);
+    }
+}
+```
+See also [ASAPInitialExampleActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPInitialExampleActivity.java).
+
+There are no surprises in the code. A collection of supported formats is created. A single format is added in this example (ASAP_EXAMPLE_APPNAME). A unique id is created which serves as peer name. 
+
+Users might choose their own name and you store it with e.g. shared preferences for later usage. That is all we need to initialize the ASAPAndroidPeer.
+
+Do not forget to start the system by calling ```ASAPAndroidPeer.startPeer()```. This activity terminates itself and launches another activity: (ASAPExampleActivity)[https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleActivity.java].
+
+That’s it. (ASAPExampleActivity)[https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleActivity.java] derives from [ASAPActivity](http://www.sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPActivity.html) but requires no further code.
