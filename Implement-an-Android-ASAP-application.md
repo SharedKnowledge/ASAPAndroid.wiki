@@ -3,6 +3,8 @@
 * [Setup](#setup)
 * [ASAPActivity](#asapActivity)
     * [Access ASAPPeer interface](#access-aSAPPeer-interface)
+    * [Layer 2 Protocols](#layer-2-protocols)
+
 # Start with Java
 We strongly suggest to implement you application logic as free as possible from Android. In any case, read the [Implement an ASAP application](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application) before you go on with Android. It not long. Hava look.
 
@@ -83,3 +85,26 @@ public class ASAPExampleActivity extends ASAPActivity { ...
 }
 ```
 Now, you have an object that implements [ASAPPeer](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html). You could work with it as described in [Implement an ASAP application](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application)
+
+## Layer 2 Protocols
+This library support Bluetooth and it is going to support Wifi-direct and LoRa.
+
+Protocol management is simple.
+```java
+public class ASAPExampleActivity extends ASAPActivity { ... 
+    ...
+    // somewhere in your code
+    this.startBluetooth(); // starts bluetooth
+    this.stopBluetooth(); // stops bluetooth
+
+    // for paring
+    this.startBluetoothDiscoverable(); // device becomes discoverable for a while
+    this.startBluetoothDiscovery(); // device tries to discover other BT devices 
+
+    // we work on this
+    this.startWifiP2P(); // wifi-direct 
+    this.stopWifiP2P();
+    this.startLoRa(); // Low range wifi
+    this.stopLoRa();
+}
+```
