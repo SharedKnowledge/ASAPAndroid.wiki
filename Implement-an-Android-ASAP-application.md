@@ -13,4 +13,16 @@ This library has two major components: There is a service in which an ASAPPeer r
 You implement an Android application. That is what we call the _application side_. Both side communicate with message (application to service side) and broadcasts (service to application side). You will get in contact with any of those details but in one occasions: When you setup your application. Afterwards, you will not be bothered with any details of ASAP or layer 2 protocols. Your Java code will work without any change if you used the interfaces explained in [Implement an ASAP application](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application).
 
 # Setup
-You have already learned about the ASAPPeer interface and its usage. We now explain how to setup the system and how to get an object that implements ASAPPeer. It pretty simple actually.
+You have already learned about the ASAPPeer interface and its usage. We now explain how to setup the system and how to get an object that implements ASAPPeer. 
+
+There is one ASAP peer running in the service. This peer requires two parameters to be constructed: A list of supported formats and a name. A name can be generated but the parameters must come from you. The format parameter is discussed here. 
+
+A unique name can be produced by calling ```ASAP.createUniqueID()```. 
+
+The setup process must be performed in two steps: 1. All parameters are defined and given to the library. 2. The library / the peer is started.
+
+There are two classes on application side which handle communication with service side: [ASAPActivity](http://www.sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPActivity.html) and [ASAPAndroidPeer](http://www.sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPAndroidPeer.html). You will deal with the later only during setup. You need to derive any of your activity from [ASAPActivity](http://www.sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPActivity.html) if you want to use ASAP, though.
+
+There seams to be a chicken-egg-problem: An activity is required to setup the ASAPAndroidPeer. Each ASAPActivity (and derived classes) can only be created after an [ASAPAndroidPeer](http://www.sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPAndroidPeer.html) has successfully been set up. The solution is very simple: There must be an initial activity that does not derive from ASAPActivity which sets up the systems. Afterwards it launches another activity. 
+
+Follow this rule of thumb: Derive any of your activities from ASAPActivity but this initial one. Here is an example of such an initial activity. 
