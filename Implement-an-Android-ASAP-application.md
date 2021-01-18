@@ -62,6 +62,6 @@ There are no surprises in the code. A collection of supported formats is created
 
 Users might choose their own name and you store it with e.g. shared preferences for later usage. That is all we need to initialize the ASAPAndroidPeer.
 
-Do not forget to start the system by calling ```ASAPAndroidPeer.startPeer()```. This activity terminates itself and launches another activity: (ASAPExampleActivity)[https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleActivity.java].
+Do not forget to start the system by calling ```ASAPAndroidPeer.startPeer()```. This activity terminates itself and launches another activity: [ASAPExampleActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleActivity.java).
 
-That’s it. (ASAPExampleActivity)[https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleActivity.java] derives from [ASAPActivity](http://www.sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPActivity.html) but requires no further code.
+That’s it. [ASAPExampleActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleActivity.java) derives from [ASAPActivity](http://www.sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPActivity.html) but requires no further code.
