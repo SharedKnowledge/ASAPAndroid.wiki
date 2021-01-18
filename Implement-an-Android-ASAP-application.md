@@ -1,7 +1,8 @@
 * [Intro](#start-with-java)
 * [Concepts: Service and application side](#concept-of-this-lib-service-and-application-side)
 * [Setup](#setup)
-
+* [ASAPActivity](#asapActivity)
+    * [Access ASAPPeer interface](#access-aSAPPeer-interface)
 # Start with Java
 We strongly suggest to implement you application logic as free as possible from Android. In any case, read the [Implement an ASAP application](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application) before you go on with Android. It not long. Hava look.
 
@@ -65,3 +66,20 @@ Users might choose their own name and you store it with e.g. shared preferences 
 Do not forget to start the system by calling ```ASAPAndroidPeer.startPeer()```. This activity terminates itself and launches another activity: [ASAPExampleActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleActivity.java).
 
 That’s it. [ASAPExampleActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleActivity.java) derives from [ASAPActivity](http://www.sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPActivity.html) but requires no further code.
+
+# ASAPActivity
+Follow this rule of thumb: Derive any of your activities from [ASAPActivity](http://www.sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPActivity.html) but the initial one, see [setup](#setup).
+
+No more code is required. The default constructor of [ASAPActivity](http://www.sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPActivity.html) must be. Ensure that all life cycle methods are also called on [ASAPActivity](http://www.sharksystem.net/asap/javadocASAPAndroid/net/sharksystem/asap/android/apps/ASAPActivity.html). In other words: Do not forget to call e.g. ```super.doStart()``` if you overwrite this method.
+
+## Access ASAPPeer interface
+The most important method from ASAP application perspective is this one:
+```java
+public class ASAPExampleActivity extends ASAPActivity { ... 
+    ...
+    // somewhere in your code
+    ASAPPeer asapPeer = this.getASAPPeer();
+    // no you have got an object reference to ASAPPeer
+}
+```
+Now, you have an object that implements [ASAPPeer](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html). You could work with it as described in [Implement an ASAP application](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application)
