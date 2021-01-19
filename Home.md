@@ -36,6 +36,10 @@ Now, have a look at [Implement an Android ASAP application](./Implement-an-Andro
 
 If you like, have a look in our more complex ASAP based messenger [SharkNet2](https://github.com/SharedKnowledge/SharkNet2Android/wiki) (which is and probably will always be work in progress).
 
+
+## Setup Android Studio for your ASAP Android app
+[This movie](http://www.sharksystem.net/asap/SetupNewASAPAppProject.mkv) shows how to set up Android Studio to become ready for a new ASAP. application.
+
 **Very important: permissions.** Please, add permission in your manifest file, e.g. like this
 ```java
 <!-- ASAPEngine needs to write in files -->
@@ -55,6 +59,3 @@ If you like, have a look in our more complex ASAP based messenger [SharkNet2](ht
 <uses-permission android:name="android.permission.BLUETOOTH" />
 <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
 ```
-
-## Setup Android Studio 
-[This movie](http://www.sharksystem.net/asap/SetupNewASAPAppProject.mkv) shows how to set up Android Studio to become ready for a new ASAP. application.
