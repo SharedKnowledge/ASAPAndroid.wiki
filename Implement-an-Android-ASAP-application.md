@@ -79,7 +79,7 @@ public class ASAPExampleActivity extends ASAPActivity { ...
     ...
     // somewhere in your code
     ASAPPeer asapPeer = this.getASAPPeer();
-    // no you have got an object reference to ASAPPeer
+    // now you have got an object reference to ASAPPeer
 }
 ```
 Now, you have an object that implements [ASAPPeer](http://sharksystem.net/asap/javadoc/net/sharksystem/asap/ASAPPeer.html). You could work with it as described in [Implement an ASAP application](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application#asap-peer)
