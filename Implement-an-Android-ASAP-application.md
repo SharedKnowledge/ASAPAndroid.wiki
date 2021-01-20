@@ -102,7 +102,7 @@ public class ASAPExampleActivity extends ASAPActivity { ...
     // we work on this
     this.startWifiP2P(); // wifi-direct 
     this.stopWifiP2P();
-    this.startLoRa(); // Low range wifi
+    this.startLoRa(); // Long range wifi
     this.stopLoRa();
 }
 ```
