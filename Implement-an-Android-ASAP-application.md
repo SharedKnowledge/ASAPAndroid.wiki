@@ -61,7 +61,7 @@ public class ASAPInitialExampleActivity extends AppCompatActivity {
 ```
 See also [ASAPInitialExampleActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPInitialExampleActivity.java).
 
-There are no surprises in the code. A collection of supported formats is created. A single format is added in this example (ASAP_EXAMPLE_APPNAME). A unique id is created which serves as peer name. That is of source not the only. Users might better choose their own name and you store it with e.g. shared preferences for later usage. That is all we need to initialize the ASAPAndroidPeer.
+There are no surprises in the code. A collection of supported formats is created. A single format is added in this example (ASAP_EXAMPLE_APPNAME). A unique id is created which serves as peer name. There are better ways. Users might better choose their own name and you store it with e.g. shared preferences for later usage. That is all we need to initialize the ASAPAndroidPeer.
 
 Do not forget to start the system by calling ```ASAPAndroidPeer.startPeer()```. Finally, this initial activity terminates itself and launches another activity: [ASAPExampleActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExampleActivity.java).
 
