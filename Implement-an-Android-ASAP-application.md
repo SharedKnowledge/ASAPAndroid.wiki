@@ -13,14 +13,12 @@ This documentation assumes that your ASAP related code is implemented and [teste
 # Concept of this lib: service and application side
 This library has two major components: There is a service in which an ASAPPeer runs. The service tries to (re-)created ad-hoc connections whenever possible and granted. ASAP sessions are performed in that service. You do not have to care about this service at all. We call it _service side_.
 
-You implement an Android application. That is what we call the _application side_. Both side communicate with message (application to service side) and broadcasts (service to application side). You will not get in contact with any of these details but on one occasions: When you setup your application. Afterwards, you will not be bothered with any details of ASAP or layer 2 protocols. Your Java code will work without any change if you used the interfaces explained in [Implement an ASAP application](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application).
+You implement an Android application. That is what we call the _application side_. Both side communicate with messages (application to service side) and broadcasts (service to application side). You will not get in contact with any of these details but on one occasions: When you setup your application. Afterwards, you will not be bothered with any details of ASAP or layer 2 protocols. Your Java code will work without any change if you used the interfaces explained in [Implement an ASAP application](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application).
 
 # Setup
 You have already learned about the ASAPPeer interface and its usage. We now explain how to setup the system and how to get an object that implements ASAPPeer. 
 
-There is one ASAP peer running in the service. This peer requires two parameters to be constructed: A list of supported formats and a name. A name can be generated but the parameters must come from you. The format parameter is discussed [here](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application#message-structure). 
-
-A unique name can be produced by calling ```ASAP.createUniqueID()```. 
+There is one ASAP peer running in the service. This peer requires two parameters to be constructed: A list of supported formats and a name. The format parameter is discussed [here](https://github.com/SharedKnowledge/ASAPJava/wiki/Implement-an-ASAP-application#message-structure). A unique name can be produced by calling ```ASAP.createUniqueID()```. 
 
 The setup process must be performed in two steps: 1. The library is initialized with required parameters 2. The library is started: The service is launched and within the ASAP peer.
 
