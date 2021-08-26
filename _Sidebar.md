@@ -1,5 +1,5 @@
 # Developer Guide
-1. [Concept](./Concept)
+1. [Concept](./Home)
 2. [Setup](./Setup)
 # Docs & components
 * [ASAPJava - Java Doc](http://sharksystem.net/asap/javadoc/index.html)
