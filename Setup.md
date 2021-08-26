@@ -1,3 +1,6 @@
+TODO - review!
+
+
 A little movie gives an overview what you had to do to use ASAP - and what you would gain in return ([German](http://www.sharksystem.net/asap/BuildYourOwnASAPApp_ger.mkv) / [English](http://www.sharksystem.net/asap/BuildYourOwnASAPApp.mkv)).
 
 This library is the Android [platform support](https://github.com/SharedKnowledge/ASAPJava/wiki/Asynchronous-Semantic-Ad-hoc-Protocol#platform-support) of [ASAPJava](https://github.com/SharedKnowledge/ASAPJava/wiki). The general [concept of implementing a ASAP app also applies to Android](https://github.com/SharedKnowledge/ASAPJava/wiki/Asynchronous-Semantic-Ad-hoc-Protocol#working-with-this-library).
