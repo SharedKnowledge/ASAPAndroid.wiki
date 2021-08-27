@@ -87,6 +87,7 @@ SharkNetApp.singleton.sharkPeer = new SharkPeerFS(
         rootDir.getAbsolutePath()
 );
 ```
+It is somewhat tricky to get a valid folder name for an application in Android. This library provides this ```Util.getASAPRootDirectory``` method to produce on. Do not forget to get the absolute path as parameter for the SharkPeerFS constructor.
 
 
 ### add your component(s)
