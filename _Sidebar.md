@@ -11,5 +11,6 @@
 * [SharkPeer](https://github.com/SharedKnowledge/SharkPeer/wiki)
 * [SharkPKI](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki)
 # Insides
+* [Concept](./ConceptInside)
 * [ASAPService](./ASAPService)
 * [ASAPAndroidPeer](./ASAPAndroidPeer)
