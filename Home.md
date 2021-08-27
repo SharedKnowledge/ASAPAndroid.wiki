@@ -1,3 +1,9 @@
+# ASAPJava first
+We assume:
+* Your are familiar with the [ASAPJava](https://github.com/SharedKnowledge/ASAPJava/wiki) 
+* You implemented (a little) ASAP/Shark app.
+* You plan to implement an Android GUI for your app and to use protocols provided by your Android device.
+
 # Your app logic needs no changes
 You application logic uses [ASAPPeer](https://github.com/SharedKnowledge/ASAPJava/wiki/ASAPPeer) or even better [SharkPeer](https://github.com/SharedKnowledge/ASAPJava/wiki/SharkComponent) to deliver messages with your  ASAP P2P network. Here is the good news. Both interfaces are available in Android if you use this library. The is no need the change a single line in your application logic. 
 
