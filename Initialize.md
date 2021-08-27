@@ -69,3 +69,21 @@ We understand this initial activity as a kind of guard. It checks if this applic
 Feel free to use this code a template for your own initial activity.
 
 ## application init
+We assume you implemented a [SharkComponent](https://github.com/SharedKnowledge/ASAPJava/wiki/SharkComponent). There can be an arbitrary number of components in each application but all work with a single SharkPeer. A SharkPeer wraps an ASAPPeer. There is no need to go into details here.
+
+You also already know that we use file system to store data. It works in Android as well as any other Java environment. Each SharkPeer needs a root folder for its construction.
+
+The following code is from [class SharkNetApp](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/sharknet/android/SharkNetApp.java)
+```java
+String ownerID; // got as parameter, see above
+File rootDir =
+    Util.getASAPRootDirectory(initialActivity, SharkNetApp.APP_FOLDER_NAME, ownerID);
+
+// produce application side shark peer
+SharkNetApp.singleton.sharkPeer = new SharkPeerFS(
+        ownerID,
+        rootDir.getAbsolutePath()
+);
+```
+
+
