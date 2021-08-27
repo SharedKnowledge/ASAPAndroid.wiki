@@ -60,5 +60,12 @@ public class InitActivity extends Activity {
         }
     }
 ```
-## application init
+This algorithm is simple. We try to get some persistent information (```ownerID```). They are needed to initialize our system. We assume a method that get those data from a persistent memory like share preference. We also assume that this method throws an Exception an we and up in the ```catch``` clause.
 
+We just set a layout (```R.layout.init```). The activity remains active. (We ask for a user name and store it in shared preferences.) 
+
+We understand this initial activity as a kind of guard. It checks if this application was properly initialized. It retrieves general information and launches an first activity that works on an initialized system.
+
+Feel free to use this code a template for your own initial activity.
+
+## application init
