@@ -1,4 +1,4 @@
-You a familiar with the singleton pattern. It should be handled with care. It has the tendency to shift an object oriented program into a mess similar to good old C programs.
+You are familiar with the singleton pattern. It should be handled with care. It has the tendency to shift an object oriented program into a mess similar to good old C programs.
 
 It has its advantages, though. Take this section as thoughts and a rule of thumb but not as strong rule. You follow your way.
 
