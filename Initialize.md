@@ -133,3 +133,10 @@ ASAPAndroidPeer applicationSideASAPPeer = ASAPAndroidPeer.startPeer(initialActiv
 // use asap peer proxy for this app side shark peer
 sharkPeer.start(applicationSideASAPPeer);
 ```
+We already got three object references: ```sharkPeer``` was created as instance of SharkPeerFS. We got an ```ownerID``` from a storage. This value was set during application installation. This code is assumed to be called by our ```initialActivity```, see above.
+
+We have to initialize the ASAPAndroidPeer with those three parameters and a application folder name of you choice. This constant was already used when we created the root folder for our SharkPeer. A lot of things happen during this init process. Have a look into section insides if you are interest. A do not have to deal with details.
+
+ASAPAndroidPeer inherits from ASAPPeer. We get an object reference by calling a ```ASAPAndroidPeer.startPeer(initialActivity)```. Finally, we can launch our SharkPeer. System is up an running. You only need to implement a GUI. 
+
+You can get a object reference of each of your components always by calling sharkPeer.getComponent().
