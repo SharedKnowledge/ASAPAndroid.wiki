@@ -2,6 +2,8 @@
 1. [Concept](./Home)
 2. [Setup project](./Setup)
 3. [Initialize your application](./Initialize)
+4. [ASAPActivity](./ASAPActivity)
+5. [using a singleton](./Singleton)
 # Docs & components
 * [ASAPAndroid](http://sharksystem.net/asap/javadocASAPAndroid/)
 * [ASAPJava](http://sharksystem.net/asap/javadoc/index.html)
