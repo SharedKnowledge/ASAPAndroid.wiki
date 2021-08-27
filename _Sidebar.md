@@ -12,4 +12,4 @@
 * [SharkPKI](https://github.com/SharedKnowledge/ASAPCertificateExchange/wiki)
 # Insides
 * [ASAPService](./ASAPService)
-* [ASAPActivity](./ASAPActivity)
+* [ASAPAndroidPeer](./ASAPAndroidPeer)
