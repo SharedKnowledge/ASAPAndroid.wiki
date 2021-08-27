@@ -12,8 +12,8 @@ You implemented an application with ASAP/Shark. Your application needs an object
 Applications can also write permanent information during first initialization. You application might ask users to give themselves a name, an id or something like that. Those data can be stored with shared preferences, a database or something else. 
 
 We have two kind of initialization. 
-* during application installation
-* during each application launch
+* [during application installation](#installation-init)
+* [during each application launch](#application-init)
 
 # Initial Activity
 Launching is system is often called bootstrepping. Those processes have the tendency to become pretty weird. You know what I mean if you ever had a look into launching code of an operating system. The following will not be that mind-blowing.
@@ -30,6 +30,7 @@ Here is the point: There is a special Activity in each Android application. It i
 ```
 Here can be a challenge. Does your application needs persistent data like a user name/id or something else. This activity needs to check if those data are already set. The next, the real first activity can be started. If not, this application is not yet initialized. It was most probably launched the very first time. 
 
+## installation init
 (Complete implementation can be found [here](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/sharknet/android/InitActivity.java)).
 ```java
 public class InitActivity extends Activity {
@@ -59,4 +60,5 @@ public class InitActivity extends Activity {
         }
     }
 ```
+## application init
 
