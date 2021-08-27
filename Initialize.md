@@ -109,5 +109,27 @@ YourComponent2Factory yourFactory2 =
 // register this component with shark peer
 sharkPeer.addComponent(yourFactory2, YourComponent2.class);
 ```
+There are two components in this example. Component 2 needs an instance of component 1. We create a factory of component 1 first. We add it to our SharkPeer object. Now, we get a object reference to component 1 (```sharkPeer.getComponent```). This object reference becomes parameter for your component factory number 2. It is added to our SharkPeer as well.
+
+**You already know this code.** This code has no Android specifics. This code run in a pure Java project and in Android without any change. SharkPeer creation was different. Rest is identical.
 
 ### launch the system
+
+
+```java
+SharkPeer sharkPeer = ...; // see above
+String ownerID == ...; // see above
+Activity initialActivity = ...; // see above
+// init ASAPPeer
+ASAPAndroidPeer.initializePeer(
+    ownerID,
+    sharkPeer.getFormats(),
+    SharkNetApp.APP_FOLDER_NAME,
+    initialActivity);
+
+// launch service side
+ASAPAndroidPeer applicationSideASAPPeer = ASAPAndroidPeer.startPeer(initialActivity);
+
+// use asap peer proxy for this app side shark peer
+sharkPeer.start(applicationSideASAPPeer);
+```
