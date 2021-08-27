@@ -28,3 +28,6 @@ YourActivity extends ASAPActivity {
 }
 ```
 You activity can check Bluetooth related status.
+
+# Hub management
+TODO
