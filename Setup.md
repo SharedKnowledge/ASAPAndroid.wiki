@@ -6,10 +6,13 @@ You will not miss any detail when starting from the scratch. Your write (or copy
 
 Either way leads to a running GUI for your application anyway. You choose.
 
-# Cloning an remove
+* [Cloning](#cloning)
+* [Fresh](#fresh)
+
+# Cloning
 The easiest way to set up a new project is cloning an existing one.
 
-# Fresh project
+# Fresh
 
 
 A little movie gives an overview what you had to do to use ASAP - and what you would gain in return ([German](http://www.sharksystem.net/asap/BuildYourOwnASAPApp_ger.mkv) / [English](http://www.sharksystem.net/asap/BuildYourOwnASAPApp.mkv)).
