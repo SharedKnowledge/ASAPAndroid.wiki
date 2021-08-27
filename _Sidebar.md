@@ -4,6 +4,7 @@
 3. [Initialize your application](./Initialize)
 4. [ASAPActivity](./ASAPActivity)
 5. [using a singleton](./Singleton)
+5. [encounter management](./Encounter)
 # Docs & components
 * [ASAPAndroid](http://sharksystem.net/asap/javadocASAPAndroid/)
 * [ASAPJava](http://sharksystem.net/asap/javadoc/index.html)
