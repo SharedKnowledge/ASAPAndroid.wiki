@@ -9,5 +9,12 @@ You activities will always need access to your components. How to get them?
 # singleton
 Singleton pattern seams useful in this scenario. We defined a class [SharkNetApp](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/sharknet/android/SharkNetApp.java). This class represents the whole Android application. 
 
+It provides a static ```initializeSharkNetApp ``` method. This method is called from our InitialActivity, see section [Initialize](./Initialize). We create a SharkPeer instance in this methods and store it a static member.
 
-It provides a ```initializeSharkNetApp ``` method.
+This line of code works in any class of the project.
+
+```java
+SharkPeer sharkPeer = SharkNetApp.getSharkPeer();
+```
+This helps a lot. We have a very convenient way to get reference to our SharkPeer object. There should be only a single SharkPeer object in any ASAP/Shark based application anyway. We figured it a good idea to implement it as singleton. And it works fine.
+
