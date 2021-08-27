@@ -12,6 +12,27 @@ Either way leads to a running GUI for your application anyway. You choose.
 # Cloning
 Our main objective was implementing a developer framework but no application. We needed an application as a beacon. We needed a non trivial application that leverages all features of our developer framework. This application helped to shape the API. This application is not meant to be good looking (it is definitely not) or even fully tested (it is not). It proofs to things: 1. Our developer framework works. 2. We can implement an application with it.
 
+That application is [SharkNet2Android](https://github.com/SharedKnowledge/SharkNet2Android).
+
+Here are the steps:
+
+1. Clone it.
+2. Remove all [unit tests](https://github.com/SharedKnowledge/SharkNet2Android/tree/master/app/src/test/java/net/sharksystem/sharknet/android) [and Android tests](https://github.com/SharedKnowledge/SharkNet2Android/tree/master/app/src/androidTest/java/net/sharksystem/sharknet) (if there are any). You can write your own.
+3. Remove all [src packages](https://github.com/SharedKnowledge/SharkNet2Android/tree/master/app/src/main/java/net/sharksystem) **but** [sharknet/android](https://github.com/SharedKnowledge/SharkNet2Android/tree/master/app/src/main/java/net/sharksystem/sharknet/android).
+4. Remove [settings subpackage](https://github.com/SharedKnowledge/SharkNet2Android/tree/master/app/src/main/java/net/sharksystem/sharknet/android/settings).
+5. Remove all resource like [layouts, menues, string etc.](https://github.com/SharedKnowledge/SharkNet2Android/tree/master/app/src/main/res). **You do not remove the folder** but the resource files only.
+6. Add (if not already present) the latest release of the following jars to your project:
+    * [ASAPPeer](https://github.com/SharedKnowledge/ASAPJava/tags)
+    * [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/tags)
+    * [SharkPeer](https://github.com/SharedKnowledge/SharkPeer/tags)
+7. Add (if not already present) [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/tags) as android component to your project.
+Have a look at [AndroidService build.gradle](https://github.com/SharedKnowledge/SharkNet2Android/tree/master/ASAPAndroidService) and [settings.gradle](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/settings.gradle)
+8. Remove all activity descriptions but InitialActivity from manifest file.
+9. Try to build the systems. Throw out what makes problems. Repeat ths step until your project can be build. (It is like tidy up a messy room.)
+
+
+
+
 
 
 
