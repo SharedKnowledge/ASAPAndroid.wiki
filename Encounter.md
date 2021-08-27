@@ -17,4 +17,14 @@ YourActivity extends ASAPActivity {
     this.startBluetoothDiscovery();
 }
 ```
-This device becomes discoverable or starts discovering other devices in it surrounding.
+This device becomes discoverable or starts discovering other devices in it surrounding. Both actions stop automatically after about a minute.
+
+```java
+YourActivity extends ASAPActivity {
+...
+    this.isBluetoothDiscoverable() 
+    this.isBluetoothDiscovery() 
+    this.isBluetoothEnvironmentOn() 
+}
+```
+You activity can check Bluetooth related status.
