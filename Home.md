@@ -11,3 +11,6 @@ The recommended way is this:
 Suggested rules:
 * Your Android project only implements a GUI, no application logic.
 * You find a bug in your app logic (will happen) - go back to your Java program. Fix the bug. Produce a new lib and come back here. This procedure is much faster. It keeps your code split into application logic and GUI – separation of concern, MVC etc. are very effective principles. It gives you even the chance to implement an alternative (G)UI beside Android for your app if you like.
+
+# ASAPService - ASAPActivity
+TODO
