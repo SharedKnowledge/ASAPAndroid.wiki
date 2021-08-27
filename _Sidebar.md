@@ -1,7 +1,7 @@
 # Developer Guide
 1. [Concept](./Home)
-2. [Setup](./Setup)
-3. [...](./Home)
+2. [Setup project](./Setup)
+3. [Initialize your application](./Initialize)
 # Docs & components
 * [ASAPAndroid](http://sharksystem.net/asap/javadocASAPAndroid/)
 * [ASAPJava](http://sharksystem.net/asap/javadoc/index.html)
