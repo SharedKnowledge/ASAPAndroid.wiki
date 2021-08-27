@@ -10,7 +10,10 @@ Either way leads to a running GUI for your application anyway. You choose.
 * [Fresh](#fresh)
 
 # Cloning
-The easiest way to set up a new project is cloning an existing one.
+Our main objective was implementing a developer framework but no application. We needed an application as a beacon. We needed a non trivial application that leverages all features of our developer framework. This application helped to shape the API. This application is not meant to be good looking (it is definitely not) or even fully tested (it is not). It proofs to things: 1. Our developer framework works. 2. We can implement an application with it.
+
+
+
 
 # Fresh
 
