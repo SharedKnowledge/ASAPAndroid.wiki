@@ -89,7 +89,25 @@ SharkNetApp.singleton.sharkPeer = new SharkPeerFS(
 ```
 It is somewhat tricky to get a valid folder name for an application in Android. This library provides this ```Util.getASAPRootDirectory``` method to produce on. Do not forget to get the absolute path as parameter for the SharkPeerFS constructor.
 
-
 ### add your component(s)
+We have got a SharkPeer instance. We can add our components. You already familiar with this procedure. You implemented a factory. This factory can require a previously created component. Here is example code derived from code in our [SharkNetApp class](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/sharknet/android/SharkNetApp.java).
+
+```java
+SharkPeer sharkPeer = ...; // see above
+
+YourComponent1Factory yourFactory1 =
+    new YourComponent1Factory(/* requires no other component */);
+// register this component with shark peer
+sharkPeer.addComponent(yourFactory1, YourComponent1.class);
+// get object reference
+YourComponent1 yourComponent1 = 
+    (YourComponent1)sharkPeer.getComponent(YourComponent1.class);
+
+// another component - needs component1
+YourComponent2Factory yourFactory2 =
+    new YourComponent2Factory(yourComponent1);
+// register this component with shark peer
+sharkPeer.addComponent(yourFactory2, YourComponent2.class);
+```
 
 ### launch the system
