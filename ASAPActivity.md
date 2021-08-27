@@ -1,4 +1,4 @@
-Here comes a simple rule. Please follow it and you wont have any trouble:
+Here comes a simple rule. Please follow it and you won't have any trouble:
 
 _Each of your activities derives from ASAPActivity_. That's it.
 
