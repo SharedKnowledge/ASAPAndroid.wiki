@@ -28,4 +28,35 @@ Here is the point: There is a special Activity in each Android application. It i
     </intent-filter>
 </activity>
 ```
+Here can be a challenge. Does your application needs persistent data like a user name/id or something else. This activity needs to check if those data are already set. The next, the real first activity can be started. If not, this application is not yet initialized. It was most probably launched the very first time. 
+
+(Complete implementation can be found [here](https://github.com/SharedKnowledge/SharkNet2Android/blob/master/app/src/main/java/net/sharksystem/sharknet/android/InitActivity.java)).
+```java
+public class InitActivity extends Activity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        try {
+            /* get persistent data e.g. from shared preference 
+             * - throw execption if not present yet
+            */
+            String ownerID = ...; 
+
+            // data found - app was initialized before
+
+            // init your system
+            this.initializeSystem(ownerID);
+            // launch 'real' first activity
+            Class realFirstActivity = YourAppsFirstActivity.class;
+            this.finish();
+            Intent intent = new Intent(this, realFirstActivity);
+            this.startActivity(intent);
+
+        }
+        catch(YourException se) {
+            setContentView(R.layout.init);
+            // this init activity proceeds
+        }
+    }
+```
 
