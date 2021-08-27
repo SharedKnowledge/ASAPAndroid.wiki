@@ -24,7 +24,6 @@ Here is the point: There is a special Activity in each Android application. It i
 <activity android:name=".sharknet.android.InitActivity">
     <intent-filter>
         <action android:name="android.intent.action.MAIN" />
-
         <category android:name="android.intent.category.LAUNCHER" />
     </intent-filter>
 </activity>
