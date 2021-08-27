@@ -114,7 +114,7 @@ There are two components in this example. Component 2 needs an instance of compo
 **You already know this code.** This code has no Android specifics. This code run in a pure Java project and in Android without any change. SharkPeer creation was different. Rest is identical.
 
 ### launch the system
-
+You components are registered with SharkPeer. We can launch the system.
 
 ```java
 SharkPeer sharkPeer = ...; // see above
