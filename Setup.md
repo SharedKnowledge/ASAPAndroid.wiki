@@ -32,7 +32,7 @@ Have a look at [AndroidService build.gradle](https://github.com/SharedKnowledge/
 
 # Fresh
 1. Create a fresh Android project.
-2. Add the latest release of the following jars to your project:
+2. Add the latest release of the following jars to your project. How? Nearly same as adding an aar, see below.
     * [ASAPPeer](https://github.com/SharedKnowledge/ASAPJava/tags)
     * [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/tags)
     * [SharkPeer](https://github.com/SharedKnowledge/SharkPeer/tags)
