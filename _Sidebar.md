@@ -10,7 +10,3 @@
 * [Java doc](http://sharksystem.net/asap/javadocASAPAndroid/)
 * [ASAPJava](https://github.com/SharedKnowledge/ASAPJava/wiki)
 * [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/wiki)
-# Insides
-* [Concept](./ConceptInside)
-* [ASAPService](./ASAPService)
-* [ASAPAndroidPeer](./ASAPAndroidPeer)
