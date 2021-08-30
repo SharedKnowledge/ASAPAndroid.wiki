@@ -27,3 +27,6 @@ YourActivity extends ASAPActivity {
 ...
 }
 ```
+Note: Adding and removing hub descriptions can have an effect on open hub descriptions:
+
+Hub descriptions are defined on application side and are transmitted to service side of this library. A synchronization is performed whenever a change occurs. It is tested of each open hub connections is still in our hub description list. Connection is closed if this is not the case.
