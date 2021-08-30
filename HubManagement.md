@@ -14,6 +14,8 @@ A hub is provides an open port 7070 via TCP in our example. The final ```true```
 Descriptions can be removed yb calling ```removeHubDescription(hubDescription)```.
 
 # Dis/connect hubs
+Hub connections are described with a SharkPeer instance. Connections can establish in any subclass of ASAPActivity:
+
 ```java
 YourActivity extends ASAPActivity {
 ...
@@ -25,4 +27,3 @@ YourActivity extends ASAPActivity {
 ...
 }
 ```
-
