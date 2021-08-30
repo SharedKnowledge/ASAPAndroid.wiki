@@ -42,7 +42,7 @@ Have a look at [AndroidService build.gradle](https://github.com/SharedKnowledge/
     * Go to Dependencies <All Modules>. 
     * Press + to add a new dependency.
     * Add an aar file.
-    * type aar file name, e.g. ASAPAndroid.aar (or ASAPAndroid_[version]_[subversion]_[minor].aar). Your app folder is considered to be working directory in this step.
+    * type aar file name, e.g. ASAPAndroid.aar (or ASAPAndroid_[version].[subversion].[minor].aar). Your app folder is considered to be working directory in this step.
 
 You should find an entry 
 ```java
