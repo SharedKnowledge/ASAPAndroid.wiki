@@ -7,7 +7,7 @@
 5. [extra data](./ExtraData)
 5. [hub management](./HubManagement)
 # Docs & components
-* [ASAPAndroid](http://sharksystem.net/asap/javadocASAPAndroid/)
+* [Java doc](http://sharksystem.net/asap/javadocASAPAndroid/)
 * [ASAPJava](https://github.com/SharedKnowledge/ASAPJava/wiki)
 * [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/wiki)
 # Insides
