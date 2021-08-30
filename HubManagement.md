@@ -9,4 +9,6 @@ sharkPeerBasic.addHubDescription(HubConnectorDescription hubDescription);
 ```
 We introduced a concept of hub descriptions. It describes how to connect to a hub. 
 
-A hub is provides an open port 7070 via TCP in our example. The final ```true``` set the _multichannel option_ on. A new TCP connection is established for each peer encounter. This peer can communicate with more than one peer. There are more than one connection to the hub. You decide in your application context if this is a pro or con or non of both.
+A hub is provides an open port 7070 via TCP in our example. The final ```true``` set the _multichannel option_ on. A new TCP connection is established for each peer encounter. This peer can communicate with more than one peer. There are more than one connection to the hub. You decide in your application context if either of both is an advantage, a disadvantage or neither.
+
+Descriptions can be removed yb calling ```removeHubDescription(hubDescription)```.
