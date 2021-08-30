@@ -3,10 +3,10 @@ A hub is a remote entity that allows peer encounter of long wide area networks a
 In ASAPHub terms: We are on _peer side_. We want our peer establish a new connection to another peer over a hub. First, we need a connection to a hub.
 
 ```java
-SharkPeerBasic sharkPeerBasic = …; // discussed later in this section
+SharkPeerBasic sharkPeerBasic = …; // discussed previous sections
 HubConnectorDescription hubDescription = TCPHubConnectorDescription(“localhost”, 7070, true);
 sharkPeerBasic.addHubDescription(HubConnectorDescription hubDescription);
 ```
-We introduced a concept of hub descriptions. It describes how to connect to a hub. Same hub can offer different ways for peers. But that’s not topic of this section.
+We introduced a concept of hub descriptions. It describes how to connect to a hub. 
 
-Code above creates an object that describes a hub connection with TCP. Hub runs on localhost an listens at port 7070. The final ```true```parameter defines that we allow new TCP connections to be created to communicate with other peers.
+A hub is provides an open port 7070 via TCP in our example. The final ```true``` set the _multichannel option_ on. A new TCP connection is established for each peer encounter. This peer can communicate with more than one peer. There are more than one connection to the hub. You decide in your application context if this is a pro or con or non of both.
