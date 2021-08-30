@@ -32,7 +32,7 @@ There is an [ASAPAndroidPeer](http://sharksystem.net/asap/javadocASAPAndroid/net
 
 You application works with this stub and is not aware of the distributed nature of the library.
 
-## ASAPService
+## Service Side
 Our ASAPService launches an ASAPPeer and wraps it into a SharkPeer during system initialization. Message can arrive from application side. They are processed by message handler and can lead to switching on a protocol (e.g. Bluetooth), connect a hub, send a message with ASAPPeer etc. 
 
 ASAPPeer can receive message from other peers. This fact must be announced to application side. We use broadcasts. Each ASAPActivity is a broadcast receiver that receives and processes message from the service and call your application back if necessary. This only works, if you activities derive from ASAPActivity.
