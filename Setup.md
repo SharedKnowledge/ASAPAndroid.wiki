@@ -36,6 +36,19 @@ Have a look at [AndroidService build.gradle](https://github.com/SharedKnowledge/
     * [ASAPPeer](https://github.com/SharedKnowledge/ASAPJava/tags)
     * [ASAPHub](https://github.com/SharedKnowledge/ASAPHub/tags)
     * [SharkPeer](https://github.com/SharedKnowledge/SharkPeer/tags)
-3. Add [ASAPAndroid](https://github.com/SharedKnowledge/ASAPAndroid/tags) as android component to your project.
+3. Add ASAPAndroid lib to your project to your project. It comes as [aar file](https://github.com/SharedKnowledge/ASAPAndroid/tags). 
+    * Copy the latest version to the app subfolder of your project. (You might remove version number. It makes updates easier sometimes.)
+    * Choose File->Project Structure in Android Studio. 
+    * Go to Dependencies <All Modules>. 
+    * Press + to add a new dependency.
+    * Add an aar file.
+    * type aar file name, e.g. ASAPAndroid.aar (or ASAPAndroid_[version]_[subversion]_[minor].aar). Your app folder is considered to be working directory in this step.
+
+You should find an entry 
+```java
+    implementation files('ASAPAndroid.aar')
+```
+in your build.grade(:app) file. (You could actually add this line instead of going your way through studios menues.)
+
 4. This step is optional. Copy all ```uses-permission``` lines from this [AndroidManifest](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/AndroidManifest.xml) into yours. Those permission are already defined in the ASAPAndroid lib and will be inherated from your application. Sometimes it causes problems in either way. Your build process might fail due to a doubled declaration of permissions or something like that. In that case: Remove those ```uses-permission``` lines from your manifest again.
 5. Add a single empty Activity. Do not forget to add it to your manifest. Build and run your application. You have succeeded if your (empty) Activity launches.
