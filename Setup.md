@@ -31,7 +31,7 @@ in your build.grade(:app) file. (You could actually add this line instead of goi
 
 4. This step is optional. Copy all ```uses-permission``` lines from this [AndroidManifest](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/AndroidManifest.xml) into yours. Those permission are already defined in the ASAPAndroid lib and will be inherated from your application. Sometimes it causes problems in either way. Your build process might fail due to a doubled declaration of permissions or something like that. In that case: Remove those ```uses-permission``` lines from your manifest again.
 
-5. Declare our ASAPService in your manifest file:
+5. Declare our ASAPService in your manifest file by adding those line (can also be found in this [AndroidManifest](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/AndroidManifest.xml))
 ```xml
 ...
 <service
