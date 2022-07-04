@@ -9,18 +9,6 @@ Either way leads to a running GUI for your application anyway. You choose.
 * [Fresh](#fresh)
 * [Cloning](#cloning)
 
-Whatever you choose... In any case, you need to declare our ASAPService in your manifest file. Make sure that those lines are in your manifest file:
-
-```xml
-...
-<service
-    android:name="net.sharksystem.asap.android.service.ASAPService"
-    android:enabled="true"
-    android:exported="true"
-/>
-...
-```
-
 # Fresh
 1. Create a fresh Android project.
 2. Add the latest release of the following jars to your project. How? Nearly same as adding an aar, see below.
@@ -43,7 +31,16 @@ in your build.grade(:app) file. (You could actually add this line instead of goi
 
 4. This step is optional. Copy all ```uses-permission``` lines from this [AndroidManifest](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/AndroidManifest.xml) into yours. Those permission are already defined in the ASAPAndroid lib and will be inherated from your application. Sometimes it causes problems in either way. Your build process might fail due to a doubled declaration of permissions or something like that. In that case: Remove those ```uses-permission``` lines from your manifest again.
 5. Add a single empty Activity. Do not forget to add it to your manifest. Build and run your application. You have succeeded if your (empty) Activity launches.
-
+6. Declare our ASAPService in your manifest file:
+```xml
+...
+<service
+    android:name="net.sharksystem.asap.android.service.ASAPService"
+    android:enabled="true"
+    android:exported="true"
+/>
+...
+```
 # Cloning
 Our main objective was implementing a developer framework but no application. We needed an application as a beacon. We needed a non trivial application that leverages all features of our developer framework. This application helped to shape the API. This application is not meant to be good looking (it is definitely not) or even fully tested (it is not). It proofs to things: 1. Our developer framework works. 2. We can implement an application with it.
 
