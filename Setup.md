@@ -9,6 +9,18 @@ Either way leads to a running GUI for your application anyway. You choose.
 * [Fresh](#fresh)
 * [Cloning](#cloning)
 
+Whatever you choose... In any case, you need to declare our ASAPService in your manifest file. Make sure that those lines are in your manifest file:
+
+```xml
+...
+<service
+    android:name="net.sharksystem.asap.android.service.ASAPService"
+    android:enabled="true"
+    android:exported="true"
+/>
+...
+```
+
 # Fresh
 1. Create a fresh Android project.
 2. Add the latest release of the following jars to your project. How? Nearly same as adding an aar, see below.
