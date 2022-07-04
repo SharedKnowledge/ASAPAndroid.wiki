@@ -30,8 +30,8 @@ You should find an entry
 in your build.grade(:app) file. (You could actually add this line instead of going your way through studios menus.)
 
 4. This step is optional. Copy all ```uses-permission``` lines from this [AndroidManifest](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/AndroidManifest.xml) into yours. Those permission are already defined in the ASAPAndroid lib and will be inherated from your application. Sometimes it causes problems in either way. Your build process might fail due to a doubled declaration of permissions or something like that. In that case: Remove those ```uses-permission``` lines from your manifest again.
-5. Add a single empty Activity. Do not forget to add it to your manifest. Build and run your application. You have succeeded if your (empty) Activity launches.
-6. Declare our ASAPService in your manifest file:
+
+5. Declare our ASAPService in your manifest file:
 ```xml
 ...
 <service
@@ -41,6 +41,7 @@ in your build.grade(:app) file. (You could actually add this line instead of goi
 />
 ...
 ```
+6. Add a single empty Activity. Do not forget to add it to your manifest beside our ASAPService. Build and run your application. You have succeeded if your (empty) Activity launches.
 # Cloning
 Our main objective was implementing a developer framework but no application. We needed an application as a beacon. We needed a non trivial application that leverages all features of our developer framework. This application helped to shape the API. This application is not meant to be good looking (it is definitely not) or even fully tested (it is not). It proofs to things: 1. Our developer framework works. 2. We can implement an application with it.
 
