@@ -1,0 +1,1 @@
+![screenshot_performance_test](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/doc/img/asaphub_performance_test.png)
