@@ -1,4 +1,4 @@
-The ASAPExamplePerformanceTestActivity can be used to perform an end-to-end performance test between two ASAPAndroid peers connected through an ASAPHub.
+The [ASAPExamplePerformanceTestActivity](https://github.com/SharedKnowledge/ASAPAndroid/blob/master/app/src/main/java/net/sharksystem/asap/android/example/ASAPExamplePerformanceTestActivity.java) can be used to perform an end-to-end performance test between two ASAPAndroid peers connected through an ASAPHub.
 
 ## prerequisites
 Before the performance test can be started, the following prerequisites must be met:
